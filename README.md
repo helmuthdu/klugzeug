@@ -16,21 +16,18 @@ A stack-agnostic set of nine agent skills for frontend and backend engineering: 
 | `kz-pipeline` | One run per independent task: ordered stages, plan approval, and one validation                    |
 | `kz-issue`    | End-to-end, planned, or resumed work from Jira, GitHub, GitLab, Linear, or manual issues           |
 
-Ownership: `kz-review` finds problems and never edits; `kz-build` edits; `kz-deliver` only ships. `kz-plan` writes only `.plan.md`; `kz-onboard` writes only the profile section; `kz-issue` normalizes tracker context, routes through the other skills, and writes to the tracker only when sync is enabled.
+Ownership: `kz-review` finds problems and never edits; `kz-build` edits; `kz-deliver` only ships. `kz-plan` writes only `.plan.md`; `kz-onboard` writes only the profile section; `kz-issue` normalizes tracker context, routes engineering through `kz-pipeline`, and writes to the tracker only when sync is enabled.
 
 [`docs/snippets.md`](docs/snippets.md) has short prompts for everyday work (reviews, fixes, new packages, docs) that invoke these skills.
 
 ## Shared files
 
-- `shared/contract.md`: profile resolution, write scope, approval gates, markers, evidence, validation, findings, and the plan file. Every skill reads it on activation, so it stays short.
+- `shared/contract.md`: profile resolution, write scope, approval gates, markers, evidence, validation, findings, concise prose rules, and the plan file. Every skill reads it on activation, so it stays short.
 - `shared/browser-verification.md`: the procedure for checking UI in a real browser. Used by `kz-build` and `kz-review`.
-- `shared/output.md`: concise STE-inspired prose for chat and reports (`reports`, standard). Optional tiers for plans, delivery, and docs; `verbose` opts out.
-
-Existing profiles may keep the legacy `ste-reports`, `ste-plan`, `ste-artifacts`, and `ste-all` values; each maps to the corresponding tier without the `ste-` prefix.
 
 Each skill carries the shared files it cites as regular copies under `references/`, because installers copy skill folders one by one. Edit `shared/`, then run `node scripts/check-skills.mjs --fix` to regenerate the copies.
 
-Skills that use another skill (`kz-pipeline` runs every stage; `kz-issue` routes issue work through `kz-pipeline`, `kz-plan`, `kz-build`, `kz-test`, `kz-review`, `kz-docs`, and `kz-deliver`; `kz-plan` reads `kz-review`'s checklist and lenses) find it as a sibling directory, so install all nine into the same folder.
+Skills that use another skill (`kz-pipeline` runs every stage; `kz-issue` routes engineering through `kz-pipeline` and plan mode through `kz-plan`; `kz-plan` reads `kz-review`'s checklist and lenses) find it as a sibling directory, so install all nine into the same folder.
 
 ## Install
 
@@ -59,7 +56,7 @@ Before relying on a client, confirm that it reads the folder you linked. Cursor 
 
 ## Project profile
 
-`kz-onboard` writes a `## Project profile` section into `AGENTS.md` from `skills/kz-onboard/references/profile-template.md`, the canonical list of profile keys (commands, test helpers, conventions, validation gates). Each key is a value or `none`. `check-skills` fails when a template key is read by no skill.
+`kz-onboard` writes a `## Project profile` section into `AGENTS.md` from `skills/kz-onboard/references/profile-template.md`, the canonical list of profile keys (commands, test helpers, conventions, validation gates). Each key has a value, appears on `**None**:`, or is marked `[VERIFY]`. **Output language** is `concise` (default) or `verbose`. `check-skills` fails when a template key is read by no skill.
 
 Resolution order: the user's request, then the profile (walk up until an `AGENTS.md` contains `## Project profile`), then linked files, then detection from manifests, scripts, and tool configs, then a question to the user. Subtree rules in nearer `AGENTS.md` files bind their directories. A command that is only guessed is marked `[VERIFY]` and never reported as run.
 
@@ -79,4 +76,4 @@ node scripts/check-skills.mjs --fix    # regenerate shared copies, then validate
 node --test scripts/*.test.mjs
 ```
 
-The checker validates spec frontmatter (name, description with a "Use when" clause, argument-hint, known fields), word budgets for each `SKILL.md` and for `SKILL.md` plus the contract, that every skill tells the agent to read `references/contract.md`, that every cited file and sibling skill exists, that no reference file is orphaned (shared files cited from `references/contract.md` count), that shared copies match, that markers and plan statuses use the contract's vocabulary, that every profile key is read by a skill, that the delivery gate names the review verdicts, and that each snippet invokes an existing skill with modes from its `argument-hint`.
+The checker validates spec frontmatter (name, description with a "Use when" clause and no angle brackets, argument-hint, known fields), word budgets for each `SKILL.md` and for `SKILL.md` plus the contract, that every skill tells the agent to read `references/contract.md`, that every cited file and sibling skill exists, that `references/` has no nested directories, that no reference file is orphaned, that shared copies match, that markers and plan statuses use the contract's vocabulary, that every profile key is read by a skill, that `kz-issue` keeps provider mechanics out of `SKILL.md`, that the delivery gate names the review verdicts, and that each snippet invokes an existing skill with modes from its `argument-hint`.

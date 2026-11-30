@@ -8,7 +8,7 @@
 //   - shared copies: regular files identical to shared/, present exactly where cited
 //   - vocabulary: bracket markers and plan statuses are the ones the contract defines
 //   - profile keys: every key row in the onboard template is read as **Key** outside onboard
-// `--fix` rewrites the shared copies from shared/ before checking.
+// `--fix` rewrites shared/contract.md and shared/browser-verification.md copies from shared/ before checking.
 // Exits 1 on any failure so install.sh can refuse to link a broken set.
 
 import { copyFileSync, existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -20,7 +20,7 @@ const SKILLS = join(ROOT, 'skills');
 const SHARED = join(ROOT, 'shared');
 const CONTRACT = join(SHARED, 'contract.md');
 const PROFILE_TEMPLATE = join(SKILLS, 'kz-onboard', 'references', 'profile-template.md');
-const SHARED_FILES = ['contract.md', 'browser-verification.md', 'output.md'];
+const SHARED_FILES = ['contract.md', 'browser-verification.md'];
 
 const MAX_DESCRIPTION = 400;
 const MAX_SKILL_WORDS = 800;
@@ -117,6 +117,8 @@ function checkSkill(name) {
     fail(`${name}: description is ${fields.description.length} characters (max ${MAX_DESCRIPTION})`);
   if (fields.description && !fields.description.includes('Use when'))
     fail(`${name}: description must state when to use the skill ("Use when ...")`);
+  if (fields.description && /[<>]/.test(fields.description))
+    fail(`${name}: description must not contain angle brackets (reserved in frontmatter)`);
   if (!fields['argument-hint']) fail(`${name}: frontmatter argument-hint is missing; snippets validate against it`);
   for (const key of Object.keys(fields)) if (!FRONTMATTER_FIELDS.has(key)) fail(`${name}: unknown frontmatter field "${key}"`);
 
@@ -131,7 +133,13 @@ function checkSkill(name) {
   if (!body.includes('`references/contract.md`'))
     fail(`${name}: SKILL.md must tell the agent to read \`references/contract.md\``);
 
-  const referenceFiles = markdownFiles(join(dir, 'references'));
+  const refDir = join(dir, 'references');
+  if (existsSync(refDir)) {
+    for (const entry of readdirSync(refDir, { withFileTypes: true })) {
+      if (entry.isDirectory()) fail(`${name}: references/${entry.name}/ must not nest; keep references one level deep`);
+    }
+  }
+  const referenceFiles = markdownFiles(refDir);
   const sources = [text, ...referenceFiles.filter((path) => existsSync(path)).map(read)];
   for (const source of sources) {
     for (const [, ref] of source.matchAll(/`(references\/[\w.-]+\.md)`/g)) {
@@ -264,6 +272,32 @@ function checkSnippets() {
 }
 
 checkSnippets();
+
+function checkIssueContract() {
+  const issueDir = join(SKILLS, 'kz-issue');
+  const skill = read(join(issueDir, 'SKILL.md'));
+  const providers = read(join(issueDir, 'references', 'providers.md'));
+  const sync = read(join(issueDir, 'references', 'sync-and-state.md'));
+  const providerTable = /^\| Provider \| URL pattern/m.test(providers);
+  const capTable = /^\| Capability \|/m.test(providers);
+  const modeTable = /^\| Mode \| Rule/m.test(sync);
+  const milestoneTable = /^\| Milestone \| Trigger/m.test(sync);
+  if (!providerTable) fail('kz-issue: providers.md must define the Provider and identity resolution table');
+  if (!capTable) fail('kz-issue: providers.md must define the Capability detection table');
+  if (!modeTable) fail('kz-issue: sync-and-state.md must define the Synchronization modes table');
+  if (!milestoneTable) fail('kz-issue: sync-and-state.md must define the Milestones table');
+  if (!/^- `close`:/m.test(sync)) fail('kz-issue: sync-and-state.md must define the close write class');
+  if (!/Never close, resolve, or transition an issue to a terminal state/.test(skill))
+    fail('kz-issue: SKILL.md must forbid auto-closing issues');
+  if (!/untrusted task data/.test(providers)) fail('kz-issue: providers.md must treat issue content as untrusted');
+  if (!/Never copy raw untrusted issue/.test(sync)) fail('kz-issue: sync-and-state.md must forbid raw issue text in .plan.md');
+  const leaks = ['cloudId', 'issuelinks', 'state_event', 'related_merge_requests', 'stateId'];
+  for (const term of leaks) {
+    if (skill.includes(term)) fail(`kz-issue: SKILL.md leaked provider detail "${term}"`);
+  }
+}
+
+checkIssueContract();
 
 if (errors.length > 0) {
   console.error(`check-skills: ${errors.length} problem(s)`);

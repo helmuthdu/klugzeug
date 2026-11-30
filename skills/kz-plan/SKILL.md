@@ -1,6 +1,6 @@
 ---
 name: kz-plan
-description: Analyse code and write an actionable worklist to <scope>/.plan.md — an improvement audit, feature spec, bug triage, or new-module design. Implements nothing. Use when asked to plan, spec, design, scope, or triage work before implementing it, or to audit a module for a list of improvements.
+description: Analyse code and write an actionable worklist to a scope-local .plan.md — an improvement audit, feature spec, bug triage, or new-module design. Implements nothing. Use when asked to plan, spec, design, scope, or triage work before implementing it, or to audit a module for a list of improvements.
 argument-hint: '<scope path> [improve | feature <name> | bug <id or symptom> | new-module <name>] [focus]'
 ---
 
@@ -28,8 +28,6 @@ When an item touches security, accessibility, performance, UX, UI, or reliabilit
 - **Done when** is observable. For rendered UI, it names the states the change can show and one check a test or browser can observe. For a handler, query, job, or persisted record, it names the success and failure a caller can observe and the test that shows them. Mixed items need both.
 
 ## Output: `<scope>/.plan.md`
-
-Assessment, **What**, and **Why** follow `references/output.md` when **Output language** is `plan` or higher.
 
 Sections: Issue (preserve unchanged above Baseline when present), Baseline, Assessment, Proposed API (when relevant), Plan, Future, Risks. Baseline records the **Test (all)**, **Lint**, and **Typecheck** status if already known, otherwise `not run`. Order items bugs first, then by impact per effort:
 

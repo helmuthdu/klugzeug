@@ -23,8 +23,8 @@ If the request names lenses, load only those. Otherwise use `code`, and add a le
 - **Contracts**: naming and parameter order; options objects for three or more parameters; errors surfaced at the boundary that owns them, using the **Error types** key; public return shapes that follow **Return-shape convention**.
 - **Types**: unnecessary or unsafe casts and escape hatches the language provides (`as`, `!`, `any` in TypeScript); invariants that the types could express; public types that prevent misuse.
 - **UI state**: derived values computed from their inputs, not stored; side effects that only copy state or repeat a fetch; event handlers doing work that belongs in the data layer. Use **Reactivity model**. Initial request parameters must agree with the initial UI controls, and reset must return to the same defaults as the first render. Skip when the scope renders no UI.
-- **Data fetching**: with a query cache, keys follow **Query key convention** rather than ad-hoc inline literals; dependent queries guarded; no duplicate requests; responses not applied after the owner is gone or a newer request has superseded them. Skip when the scope has no query cache.
-- **Handlers**: when the scope accepts a request, a job, or a write, the caller is allowed to do it, input is checked before use, and a failure is the error type the caller can handle. Skip when the scope has none of those.
+- **Data fetching** (when a query cache exists): keys follow **Query key convention**; guard dependents; dedupe requests; ignore stale responses.
+- **Handlers** (when the scope accepts a request, job, or write): authorise the caller, validate input, return handleable errors.
 - **Text**: user-facing strings through **Translation mechanism**; skip when it is `none`.
 - **Dependencies and dead code**: unused imports, exports, and packages; module cycles.
 - **Tests**: behaviour-focused, aligned with the public API, not over-mocked (see `kz-test`).

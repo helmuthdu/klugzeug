@@ -69,11 +69,9 @@ Granting one class never authorizes another:
 | `work-started` | active implementation begins on `<scope>` | `status` (move to verified active/started state), `link` (working branch); skip `comment` unless explicitly requested |
 | `plan-completed` | investigation and `.plan.md` finished and paused for approval | `comment` (concise plan summary and open questions), `fields` |
 | `blocked` | workflow stops on `[BLOCKED]` | `comment` (blocker and decision needed), `status` / `fields` if an existing blocked state/label exists |
-| `implementation-completed` | session stops after `build` before validation runs | `comment` (changed surfaces summary) |
-| `validation-completed` | session stops after validation before review/delivery | `comment` (commands run and results) |
 | `ready-for-review` | `build`, validation gates, and `kz-review` complete | `comment` (consolidated summary of change, validation, and PR/branch ref), `status` (move to verified review state, never terminal), `link` |
 
-**Pause-boundary coalescing**: Emit tracker updates only when pausing or finishing a run. When `build`, validation, and `review` complete in one uninterrupted pass, emit only `ready-for-review` (plus `work-started` status transition if not yet in an active state) — never post separate back-to-back comments for `implementation-completed` and `validation-completed`.
+Emit tracker updates only when pausing or finishing a run. Post at most one milestone comment per pause or finish.
 
 ## 5. Pre-write refresh, idempotency, and failure recovery
 

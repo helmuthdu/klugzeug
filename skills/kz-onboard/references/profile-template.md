@@ -1,11 +1,12 @@
 # Project profile template
 
-This template is the canonical list of profile keys. Copy its structure into `AGENTS.md`. Every key row is required: write a value, or `none` when the project has no such thing. Mark unconfirmed values `[VERIFY]`. Skills read the key names verbatim; never rename them.
+This template is the canonical list of profile keys. Copy its structure into `AGENTS.md`. Write a value in the tables, mark unconfirmed values `[VERIFY]`, or list keys with no value on `**None**:` (comma-separated) instead of table rows with `none`. Skills read the key names verbatim; never rename them.
 
 ```md
 ## Project profile
 
 - **Stack**: <language, frontend framework and UI library or none, state/data library, backend framework or none, database and migration tooling or none, test runners, bundler>
+- **None**: <keys with no value, comma-separated, for example Browser-test command, E2E, Coverage command>
 
 ### Commands
 
@@ -48,7 +49,7 @@ This template is the canonical list of profile keys. Copy its structure into `AG
 | Error types | `<error base class>` in `<path>` |
 | Return-shape convention | <values, nullable, or result objects> |
 | Query key convention | <how data-cache keys are built> or none |
-| Output language | `reports` (standard; omit the key for the same) \| `plan` \| `artifacts` \| `all` \| `verbose` |
+| Output language | `concise` (standard; omit the key for the same) \| `verbose` |
 | Large-list approach | <virtualization or pagination, and the size where it starts> or none |
 | Commit convention | <format, with its source: documented policy, enforced hook, or inferred from history> |
 | PR template | `<path>` or none |
