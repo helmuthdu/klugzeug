@@ -14,9 +14,7 @@ Project facts come from the `## Project profile` section of an `AGENTS.md`. Re-r
 
 Rules are collected separately from the profile: every `AGENTS.md` from the target up to the repository root applies, a nearer file wins for its subtree, and a symlinked `AGENTS.md` counts at its own location. A rule that conflicts with the profile is `[BLOCKED]`.
 
-Resolve **Output language** aliases first: treat `ste-reports` as `reports`, `ste-plan` as `plan`, `ste-artifacts` as `artifacts`, and `ste-all` as `all`.
-
-Skills name profile keys in bold, for example **Test (all)**. A key set to `none` is skipped and listed in the report, never inferred. An absent key is `[VERIFY]`. A command found only by guessing is `[VERIFY]` and never reported as run. Without a profile, say so once and suggest `kz-onboard`.
+Skills name profile keys in bold, for example **Test (all)**. A key set to `none`, or named on the profile's `**None**:` line, is skipped and listed in the report, never inferred. An absent key is `[VERIFY]`. A command found only by guessing is `[VERIFY]` and never reported as run. Without a profile, say so once and suggest `kz-onboard`.
 
 ## Write scope
 
@@ -47,7 +45,7 @@ Stop and emit `[BLOCKED] <decision>` before:
 - deleting files or data beyond the named scope, or any irreversible operation;
 - commit, push, tag, publish, release, or opening a pull request, unless the request names that action (approval does not carry over to the next action);
 - proceeding over a red baseline, unless the task is to fix that baseline;
-- choosing between materially different designs.
+- choosing between materially different designs, when the request, the code, and project rules do not settle the choice.
 
 A public export is anything reachable from **Public API entry points**. When that key is `none` or absent, whether a change is breaking is `[VERIFY]`; do not guess.
 
@@ -99,11 +97,13 @@ One line per finding:
 - Item IDs: `B` bug, `R` reliability, `S` security, `F` feature, `D` design (including UX and UI), `P` performance, `A` accessibility, `T` tests, `X` docs.
 - Item status goes on its heading: `— DONE`, `— FIXED`, `— OBSOLETE`, `— NO CHANGE NEEDED`, `— BLOCKED`.
 
+## Concise prose
+
+Unless **Output language** is `verbose`, keep chat, skill reports, and `.plan.md` prose (Assessment, What, Why) concise: short sentences, active voice, concrete verbs, no filler or hedging except on `[VERIFY]` claims. Commit messages, pull request bodies, and published docs follow **Commit convention**, the PR template, and the project's voice. Do not rewrite code, paths, citations, markers, finding lines, or command lines.
+
 ## Report
 
 End every task with the following, unless the skill defines its own report. A skill's report still lists the validation run and the open markers.
-
-Read `references/output.md` before chat or report prose unless **Output language** is `verbose`. A missing key uses `reports`.
 
 - **Changed**: files, grouped by surface.
 - **Validation**: each command and its result; commands not run, with the reason.

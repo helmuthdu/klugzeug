@@ -143,16 +143,21 @@ test('the delivery gate names the review verdicts', () => {
   }
 });
 
-test('existing output language values retain their tiers', () => {
-  const contract = readFileSync(join(ROOT, 'shared', 'contract.md'), 'utf8');
-  for (const [legacy, current] of [
-    ['ste-reports', 'reports'],
-    ['ste-plan', 'plan'],
-    ['ste-artifacts', 'artifacts'],
-    ['ste-all', 'all'],
-  ]) {
-    assert.ok(contract.includes(`\`${legacy}\` as \`${current}\``), `${legacy} must resolve to ${current}`);
-  }
+test('rejects angle brackets in skill descriptions', () => {
+  withFixture((root) => {
+    edit(join(root, 'skills', 'kz-docs', 'SKILL.md'), (text) =>
+      text.replace(/description: /, 'description: Use <scope> when '),
+    );
+    assertFails(root, /description must not contain angle brackets/);
+  });
+});
+
+test('rejects nested reference directories', () => {
+  withFixture((root) => {
+    mkdirSync(join(root, 'skills', 'kz-docs', 'references', 'nested'));
+    writeFileSync(join(root, 'skills', 'kz-docs', 'references', 'nested', 'extra.md'), '# Extra\n');
+    assertFails(root, /references\/nested\/ must not nest/);
+  });
 });
 
 test('kz-issue separates provider mechanics and sync state from workflow orchestration', () => {
@@ -162,9 +167,10 @@ test('kz-issue separates provider mechanics and sync state from workflow orchest
 
   assert.match(issueSkill, /`references\/providers\.md`/);
   assert.match(issueSkill, /`references\/sync-and-state\.md`/);
-  for (const sibling of ['kz-plan', 'kz-build', 'kz-test', 'kz-review', 'kz-docs', 'kz-pipeline', 'kz-deliver']) {
+  for (const sibling of ['kz-plan', 'kz-pipeline', 'kz-deliver']) {
     assert.match(issueSkill, new RegExp(`\`\\.\\./${sibling}/SKILL\\.md\``), `kz-issue must delegate to ${sibling}`);
   }
+  assert.doesNotMatch(issueSkill, /`\.\.\/kz-build\/SKILL\.md`/, 'kz-issue must route engineering through kz-pipeline');
   for (const providerLeak of ['cloudId', 'issuelinks', 'state_event', 'related_merge_requests', 'stateId']) {
     assert.doesNotMatch(issueSkill, new RegExp(providerLeak), `SKILL.md leaked provider detail "${providerLeak}"`);
   }

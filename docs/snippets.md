@@ -8,16 +8,7 @@ The goal is to minimize repeated instructions while maintaining excellent develo
 
 ## Conventions
 
-- **Scope:** Replace `[placeholders]` with the relevant context. Omit optional details when the repository already provides them.
-- **Ground truth:** Inspect the actual source, configuration, and consumers. Project profiles provide context but should be verified when relevant.
-- **Reviews:** Analyze and recommend without modifying files.
-- **Implementation:** Apply changes directly, update affected consumers, and validate the result.
-- **Breaking changes:** Acceptable when justified by meaningful improvements, never mandatory.
-- **Design philosophy:** Favor correctness, simplicity, clear boundaries, maintainability, and excellent DX. Challenge unnecessary abstractions and complexity.
-- **Autonomy:** Make reasonable decisions independently. Ask only when essential information is missing or an action requires authorization.
-- **Validation:** Run relevant checks and report actual results. Never claim validation that was not performed.
-- **Repository safety:** Preserve unrelated changes. Do not commit, push, publish, or create pull requests unless explicitly requested.
-- **Reporting:** Be concise, evidence-based, and actionable. Avoid repetitive checklists, generic advice, and unnecessary ceremony.
+Replace `[placeholders]` with your context. Snippets state intent; each skill's `references/contract.md` owns safety, validation, and reporting rules.
 
 ## 1. Explore & Plan
 
@@ -165,7 +156,7 @@ Breaking changes are acceptable when they meaningfully improve the design. Updat
 
 Remove obsolete code rather than maintaining unnecessary compatibility layers.
 
-Follow repository conventions, validate affected packages, and report unresolved issues.
+Follow repository conventions.
 ```
 
 ### Fix Red Checks
@@ -344,28 +335,6 @@ Pay attention to overflow clipping, stacking contexts, keyboard navigation, focu
 Prioritize meaningful improvements over cosmetic changes.
 
 Identify successful patterns worth preserving and recommend the three highest-impact improvements.
-```
-
-### Motion Design
-
-**Skill:** `motion-design`
-
-Improve motion and interaction quality across a component library or application.
-
-```text
-Use the motion-design skill to review and improve motion across [path].
-
-Evaluate consistency, interaction feedback, entrance/exit transitions, interruption handling, performance, and reduced-motion accessibility.
-
-Establish a small, cohesive motion vocabulary using existing design tokens and primitives.
-
-Apply meaningful improvements directly. Prefer purposeful, subtle motion over decorative effects.
-
-Avoid unnecessary dependencies, excessive configuration, and generalized animation abstractions.
-
-Validate rendered behavior, rapid interactions, accessibility, and relevant tests.
-
-Remove animations that introduce friction, visual noise, or unnecessary delays.
 ```
 
 ## 4. Quality & Maintenance
@@ -587,7 +556,6 @@ Push or create a pull request only when explicitly requested.
 | Audit security                    | Security Review     |
 | Investigate failure scenarios     | Reliability Review  |
 | Improve interface quality         | UI/UX Review        |
-| Improve animations                | Motion Design       |
 | Clean up a test suite             | Restructure Tests   |
 | Find missing tests                | Test Gaps           |
 | Refresh documentation             | Update Docs         |
@@ -598,22 +566,3 @@ Push or create a pull request only when explicitly requested.
 | Continue interrupted issue work   | Resume Issue        |
 | Commit or open a PR               | Ship                |
 
-## Design Principles
-
-These principles should primarily live in Klugzeug's shared contracts rather than being repeated in every snippet.
-
-**Correctness first.** Understand actual behavior and constraints before making changes.
-
-**Developer experience matters.** Prefer intuitive APIs, discoverable behavior, clear errors, and straightforward maintenance.
-
-**Simplicity over abstraction.** Remove unnecessary layers, configuration, duplication, and indirection.
-
-**Challenge assumptions.** Existing implementations and AI-generated recommendations are both subject to critical review.
-
-**Greenfield-friendly, not rewrite-driven.** Breaking changes are acceptable when justified, but preserving a good design is equally valid.
-
-**Evidence over confidence.** Ground findings in code, actual consumers, execution results, and verified behavior.
-
-**Proportional effort.** Invest in changes that meaningfully improve the outcome. Avoid unnecessary process and exhaustive low-value work.
-
-**Skills own workflows. Snippets own intent.** Keep prompts focused on what makes the current task different.

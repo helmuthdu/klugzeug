@@ -1,6 +1,6 @@
 ---
 name: kz-build
-description: Implement, fix, refactor, rename, or migrate code, tests, or tooling, and upgrade dependencies — including .plan.md items, approved review findings, failing builds or test suites, and bug fixes that start with a failing regression test. Use when asked to implement, build, fix, refactor, migrate, rename, upgrade dependencies, or work through a plan.
+description: Implement, fix, refactor, rename, or migrate code, tests, or tooling, and upgrade dependencies — including .plan.md items, approved review findings, and failing builds or typechecks when the root cause is application or config code. Use when asked to implement, build, fix, refactor, migrate, rename, upgrade dependencies, or work through a plan.
 argument-hint: '<scope path> [plan item IDs | bug description | upgrade target]'
 ---
 
@@ -21,7 +21,7 @@ Read `references/contract.md` next to this SKILL.md and the project profile. The
 3. **Test first for bugs**: write a test that reproduces the reported behaviour and confirm it fails for the reported reason, then fix. A fix without a test that failed before and passes after is `[VERIFY]`.
 4. **Edit as one unit**: implementation, exports, types, tests, and the docs that describe the changed behaviour. Never leave a half-migrated surface. Work plan items in order, one at a time, with focused checks per item.
 5. **Propagate**: search sibling code for the same root cause (`rg`, with `--hidden` for renames). Fix equivalent occurrences only when they are in scope and verifiable; report the rest `[DEFERRED]`. Similar style alone is not the same root cause.
-6. **Validate**: run **Lint fix** on the touched files, then the profile's gates for each changed surface (source, public API, tests only, config or tooling, docs), once and batched after the last item.
+6. **Validate**: run **Lint fix** only when it accepts file or path arguments that limit changes to the touched files; otherwise run **Lint** and fix by hand. Then run the profile's gates for each changed surface (source, public API, tests only, config or tooling, docs), once and batched after the last item.
 7. **Record**: mark each plan item `— DONE`, `— FIXED` (a bug or review finding), `— OBSOLETE`, or `— NO CHANGE NEEDED`, and name the regression test for bug fixes.
 
 ## Special cases

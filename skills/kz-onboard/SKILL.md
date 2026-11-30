@@ -15,7 +15,7 @@ Read `references/contract.md` next to this SKILL.md, and `references/profile-tem
 3. **Tooling**: test runners, linters, type checker, frontend framework and bundler, server framework, database and migration tooling, browser test tooling. Record them in **Stack**, writing `none` for a frontend, backend, or data part the repository lacks.
 4. **Conventions**: `AGENTS.md`, `CONTRIBUTING*`, `CHANGELOG*`, change-file tooling, and the PR template (search case-insensitively for `pull_request_template.md` and a `.github/PULL_REQUEST_TEMPLATE/` directory, in the repository and, for a nested package, at `git rev-parse --show-toplevel`). For the commit convention, prefer a documented policy or an enforced hook; recent subjects show style, not a rule, so record an inferred convention with its source.
 5. **Boundaries**: CI workflows, generated folders, committed build output, "do not edit" notes, protected branches, issue tracker identity (from `AGENTS.md`, `CONTRIBUTING*`, PR or issue templates, or git remote when unambiguous; mark unconfirmed keys `[VERIFY]`), and where `.plan.md` would live and whether git ignores it.
-6. **Remaining keys**: detect a value for every other key in the template, or write `none`. Link a file only when it exists. Never leave a key blank.
+6. **Remaining keys**: detect a value for every other key in the template. List keys with no value on `**None**:` instead of table rows with `none`. Link a file only when it exists. Never leave a key blank.
 
 ## 2. Draft
 

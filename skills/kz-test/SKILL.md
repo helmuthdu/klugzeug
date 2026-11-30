@@ -1,6 +1,6 @@
 ---
 name: kz-test
-description: Audit, add, fix, restructure, or clean up automated tests — coverage gaps per public contract, behaviour-focused unit, component, API, and e2e tests, network-level mocking, and flaky or brittle tests. Use when asked to write, add, improve, fix, or clean up tests, check coverage, or fix flaky tests.
+description: Audit, add, fix, restructure, or clean up automated tests — coverage gaps per public contract, behaviour-focused unit, component, API, and e2e tests, network-level mocking, and flaky or brittle tests. Use when asked to write, add, improve, or clean up tests, check coverage, or fix flaky tests; failing suites caused by application bugs belong to kz-build.
 argument-hint: '<scope path> [focus] [audit-only]'
 ---
 
