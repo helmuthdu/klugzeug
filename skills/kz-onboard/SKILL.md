@@ -34,4 +34,4 @@ When a profile exists, re-detect each key and change only those that differ. Kee
 - Profile: created, refreshed (with the changed keys as a diff), or unchanged.
 - Keys marked `[VERIFY]`, each with the reason.
 - Keys set to `none`, so the user knows what klugzeug will not check.
-- Optional, never written here: when a traced task (one at the root, one in a nested package) misses an applicable ancestor `AGENTS.md` or follows stale guidance, name the task, the path, the missed guidance, and the smallest navigation fix.
+- List nested `AGENTS.md` rules that contradict or duplicate the profile (path and line) as `[DEFERRED]`; do not edit them.

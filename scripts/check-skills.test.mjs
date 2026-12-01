@@ -134,13 +134,11 @@ test('reports a missing argument-hint', () => {
   });
 });
 
-test('the delivery gate names the review verdicts', () => {
-  const review = readFileSync(join(ROOT, 'skills', 'kz-review', 'SKILL.md'), 'utf8');
-  const deliver = readFileSync(join(ROOT, 'skills', 'kz-deliver', 'SKILL.md'), 'utf8');
-  assert.match(review, /Verdict: Ready.*Needs work.*Block/, 'kz-review defines the verdict vocabulary');
-  for (const verdict of ['Needs work', 'Block']) {
-    assert.match(deliver, new RegExp(verdict), `kz-deliver must gate on the "${verdict}" verdict`);
-  }
+test('reports delivery when kz-deliver drops a review verdict gate', () => {
+  withFixture((root) => {
+    edit(join(root, 'skills', 'kz-deliver', 'SKILL.md'), (text) => text.replaceAll('Block', 'Stopped'));
+    assertFails(root, /kz-deliver must gate on the "Block" verdict/);
+  });
 });
 
 test('rejects angle brackets in skill descriptions', () => {
@@ -160,23 +158,27 @@ test('rejects nested reference directories', () => {
   });
 });
 
-test('kz-issue separates provider mechanics and sync state from workflow orchestration', () => {
-  const issueSkill = readFileSync(join(ROOT, 'skills', 'kz-issue', 'SKILL.md'), 'utf8');
-  const planSkill = readFileSync(join(ROOT, 'skills', 'kz-plan', 'SKILL.md'), 'utf8');
-  const syncRef = readFileSync(join(ROOT, 'skills', 'kz-issue', 'references', 'sync-and-state.md'), 'utf8');
+test('reports kz-issue when auto-close is removed from SKILL.md', () => {
+  withFixture((root) => {
+    edit(join(root, 'skills', 'kz-issue', 'SKILL.md'), (text) =>
+      text.replace(/Never close, resolve, or transition an issue to a terminal state[^\n]*\n/, ''),
+    );
+    assertFails(root, /kz-issue: SKILL\.md must forbid auto-closing issues/);
+  });
+});
 
-  assert.match(issueSkill, /`references\/providers\.md`/);
-  assert.match(issueSkill, /`references\/sync-and-state\.md`/);
-  for (const sibling of ['kz-plan', 'kz-pipeline', 'kz-deliver']) {
-    assert.match(issueSkill, new RegExp(`\`\\.\\./${sibling}/SKILL\\.md\``), `kz-issue must delegate to ${sibling}`);
-  }
-  assert.doesNotMatch(issueSkill, /`\.\.\/kz-build\/SKILL\.md`/, 'kz-issue must route engineering through kz-pipeline');
-  for (const providerLeak of ['cloudId', 'issuelinks', 'state_event', 'related_merge_requests', 'stateId']) {
-    assert.doesNotMatch(issueSkill, new RegExp(providerLeak), `SKILL.md leaked provider detail "${providerLeak}"`);
-  }
-  assert.match(issueSkill, /Never close, resolve, or transition an issue to a terminal state/);
-  assert.match(planSkill, /Issue \(preserve unchanged above Baseline when present\)/);
-  assert.match(syncRef, /^## Issue$/m);
+test('reports kz-pipeline stages that have no matching skill', () => {
+  withFixture((root) => {
+    edit(join(root, 'skills', 'kz-pipeline', 'SKILL.md'), (text) => text.replace('**test**:', '**audit**:'));
+    assertFails(root, /kz-pipeline: stage "audit" has no skills\/kz-audit/);
+  });
+});
+
+test('rejects snippets that pre-approve breaking changes', () => {
+  withFixture((root) => {
+    edit(join(root, 'docs', 'snippets.md'), (text) => `${text}\nBreaking changes are acceptable.\n`);
+    assertFails(root, /snippets must not pre-approve breaking changes/);
+  });
 });
 
 test('enforces spec-valid frontmatter', () => {
