@@ -254,13 +254,24 @@ const FORBIDDEN_SNIPPET_APPROVAL = /Breaking changes are (acceptable|permitted)/
 function checkSnippets() {
   const path = join(ROOT, 'docs', 'snippets.md');
   if (!existsSync(path)) return;
-  read(path)
-    .split('\n')
-    .forEach((line, index) => {
-      if (FORBIDDEN_SNIPPET_APPROVAL.test(line)) {
-        fail(`docs/snippets.md:${index + 1}: snippets must not pre-approve breaking changes; use a Breaking changes: [approved | not approved] slot`);
-      }
-    });
+  const snippetText = read(path);
+  snippetText.split('\n').forEach((line, index) => {
+    if (FORBIDDEN_SNIPPET_APPROVAL.test(line)) {
+      fail(`docs/snippets.md:${index + 1}: snippets must not pre-approve breaking changes; use a Breaking changes: [approved | not approved] slot`);
+    }
+  });
+  const lines = snippetText.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim() !== '```text') continue;
+    let j = i + 1;
+    while (j < lines.length && lines[j].trim() !== '```') j++;
+    if (j >= lines.length) continue;
+    const body = lines.slice(i + 1, j);
+    const first = body.find((line) => line.trim().length > 0);
+    if (!first?.trimStart().startsWith('/kz-')) {
+      fail(`docs/snippets.md:${i + 1}: snippet text block must start with a /kz- invocation`);
+    }
+  }
   const modes = new Map();
   for (const name of skillNames) {
     const file = join(SKILLS, name, 'SKILL.md');

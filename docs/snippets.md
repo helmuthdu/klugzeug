@@ -1,545 +1,330 @@
 # Prompt Snippets
 
-Short, reusable prompts for everyday software engineering with [Klugzeug](https://github.com/helmuthdu/klugzeug) and specialized agent skills.
+Copy-paste prompts for everyday work with [Klugzeug](https://github.com/helmuthdu/klugzeug). Each snippet states **what** you want; the skill and `references/contract.md` own **how** (evidence, validation, gates, reporting).
 
-Each snippet defines **what to accomplish**, while the corresponding skill handles **how to accomplish it**: investigation, execution, validation, evidence, and reporting.
+## Quick index
 
-The goal is to minimize repeated instructions while maintaining excellent developer experience, code quality, and agent autonomy.
+| Goal | Snippet | Skill |
+| --- | --- | --- |
+| Improve existing architecture | Architecture Review | `kz-review greenfield` |
+| Challenge a plan or proposal | Challenge Proposal | `kz-review greenfield` |
+| Review API design for consumers | API Design Review | `kz-review greenfield` |
+| Reduce package duplication | Consolidation Plan | `kz-plan improve` |
+| Spec a new feature | Spec Feature | `kz-plan feature` |
+| Investigate a bug (plan first) | Triage Bug | `kz-plan bug` |
+| Plan from a tracker issue | Plan from Issue | `kz-issue plan` |
+| Implement approved work | Implement | `kz-build` |
+| Fix a reported bug | Fix Bug | `kz-build` |
+| Fix failing checks | Fix Red Checks | `kz-build` |
+| Rename, remove, or migrate | Rename or Remove | `kz-build` |
+| Upgrade dependencies | Update Dependencies | `kz-build` |
+| Add a monorepo package | New Package | `kz-pipeline new-module` |
+| Review a diff | Review Diff | `kz-review pr` |
+| Security, reliability, consistency, perf | Focused Review | `kz-review` lens |
+| Review UI, UX, accessibility | UI/UX Review | `kz-review ux ui a11y` |
+| Add, restructure, or fix tests | Improve Tests | `kz-test` |
+| Audit test coverage (read-only) | Test Gaps | `kz-test audit-only` |
+| Update docs or JSDoc | Update Docs | `kz-docs` |
+| Refresh project profile | Refresh Profile | `kz-onboard` |
+| Issue end-to-end or resume | Work an Issue | `kz-issue` |
+| Full improvement cycle | Full Pass | `kz-pipeline improve` |
+| Commit, branch, PR, or release notes | Ship | `kz-deliver` |
 
 ## Conventions
 
-Replace `[placeholders]` with your context. Snippets state intent; each skill's `references/contract.md` owns safety, validation, and reporting rules.
+Replace `[placeholders]` with your context. Delete slots you do not need.
 
-## 1. Explore & Plan
+- First line of each block: `/kz-...` invocation (second line only in **Work an Issue** for `resume`).
+- Further lines: `Key: [value]` context slots, not skill instructions.
+- At most two lines of extra intent when the skill does not already imply it.
+- **Approval slots** (fill in to authorize): `Breaking changes: [approved | not approved]`, `Proceed without stopping: [yes | no]`, `Delivery: [none | commit | branch | pull request | …]`.
+
+---
+
+## 1. Explore & plan
 
 ### Architecture Review
 
-**Skill:** `kz-review greenfield`
-
-Review architecture, API design, and developer experience from a greenfield perspective.
+Greenfield review of architecture, API design, and DX.
 
 ```text
 /kz-review greenfield [path]
 
-Focus: architecture, API design, and developer experience.
-
-Evaluate the code as if designing it today. Prioritize DX, simplicity, clear boundaries, and maintainability.
-
-Challenge existing decisions and abstractions. Recommend removing anything that adds more complexity than value, considering actual consumers and migration impact.
-
-Return the [5–8] highest-value improvements, ranked by impact and effort. Separate actionable recommendations from longer-term opportunities.
+Focus: [architecture, API design, developer experience]
+Count: [5–8 ranked improvements]
 ```
 
 ### Challenge Proposal
 
-**Skill:** `kz-review greenfield`
-
-Independently challenge an existing plan or proposed architecture before implementation.
+Challenge a `.plan.md` or design doc before implementation.
 
 ```text
-/kz-review greenfield [.plan.md or proposal]
+/kz-review greenfield [.plan.md or proposal path]
 
-Independently challenge the proposal against its original goal and the current implementation.
-
-For each significant recommendation, decide: Keep, Simplify, Replace, or Reject.
-
-Identify unnecessary abstractions, overlooked alternatives, hidden complexity, regression risks, and changes that provide insufficient value.
-
-Prefer the simplest design that fully solves the problem.
-
-End with a clear verdict and the minimum changes needed before implementation.
+Challenge the proposal against its original goal and the current codebase.
+Prefer the simplest design that fully meets the goal.
 ```
 
-### Consolidation Plan
+### API Design Review
 
-**Skill:** `kz-plan improve`
-
-Analyze overlapping responsibilities and duplicated functionality across monorepo packages.
-
-```text
-/kz-plan [packages directory] improve
-
-Focus: package responsibilities, overlapping functionality, duplication, and dependency boundaries.
-
-Catalogue: [path or "discover packages"]
-
-Inspect actual public exports, implementations, consumers, and package purposes.
-
-Identify meaningful consolidation opportunities, misplaced utilities, unnecessary package boundaries, and dependency inversions.
-
-Preserve intentional differences and avoid consolidation that introduces awkward coupling.
-
-Produce a prioritized implementation plan with target packages, affected consumers, and migration steps.
-
-Breaking changes: [approved | not approved]
-```
-
-### Framework-Free API
-
-**Skill:** `kz-review greenfield`
-
-Review framework-agnostic libraries for direct integration with modern UI frameworks.
+Greenfield review when API shape must fit specific consumers or constraints.
 
 ```text
 /kz-review greenfield [path]
 
-Focus: framework-agnostic API design and direct integration with React, Vue, Solid, and Svelte.
+Consumers: [e.g. React, Vue, Solid, Svelte]
+Constraints: [e.g. no UI framework or DOM in core; no adapter packages]
+Show before/after signatures and one realistic example per consumer where it helps.
+```
 
-Hard constraint: the core must not depend on UI frameworks, DOM APIs, or framework-specific lifecycle and scheduling behavior. No dedicated adapter packages.
+### Consolidation Plan
 
-Evaluate API ergonomics, state ownership, subscriptions, lifecycle management, type safety, and portability.
+Plan consolidation across packages in a monorepo.
 
-Identify actual integration friction before proposing new primitives. Prefer the smallest API that works naturally across the target frameworks.
+```text
+/kz-plan [packages directory] improve
 
-Recommend [4–6] meaningful improvements with before/after signatures and migration impact.
+Catalogue: [path or discover packages]
+Focus: [overlap, misplaced utilities, dependency boundaries]
+Preserve intentional differences between packages.
+Breaking changes: [approved | not approved]
+```
 
-Demonstrate the proposed API with concise, realistic examples for each target framework.
+### Spec Feature
+
+Specify a feature inside an existing module (no implementation).
+
+```text
+/kz-plan [path] feature [name]
+
+Problem: [what problem this solves]
+Users: [who benefits]
+Out of scope: [what this pass will not do]
 ```
 
 ### Triage Bug
 
-**Skill:** `kz-plan bug`
-
-Investigate a bug and establish a grounded plan before implementation.
+Investigate and plan a fix before coding.
 
 ```text
-/kz-plan [path] bug [issue ID or symptom]
+/kz-plan [path] bug [id or symptom]
 
-Expected: [expected behavior]
-Actual: [observed behavior]
+Expected: [expected behaviour]
+Actual: [observed behaviour]
 Reproduction: [steps, failing test, or unknown]
-
-Investigate the underlying cause, affected behavior, and regression risk.
-
-Prefer the smallest correct fix. Avoid speculative changes or unnecessary refactoring.
-
-Produce an actionable plan with appropriate regression coverage.
 ```
 
 ### Plan from Issue
 
-**Skill:** `kz-issue plan`
-
-Retrieve an external issue and produce a source-verified implementation plan without editing code.
+Load a tracker issue and write `.plan.md` only.
 
 ```text
 /kz-issue [issue URL or ID] plan
 
-Provider: [optional: jira | github | gitlab | linear]
-Scope: [optional target path]
-
-Retrieve and normalize the issue context, comments, acceptance criteria, and blockers.
-
-Inspect the controlling source, consumers, and tests before proposing changes.
-
-Map each plan item's Done when to explicit acceptance criteria when present; otherwise ground it in the verified objective and mark remaining uncertainty [VERIFY], without inventing requirements.
+Provider: [jira | github | gitlab | linear, if needed]
+Scope: [target path, if not obvious]
 ```
 
-## 2. Implement & Fix
+---
+
+## 2. Implement & fix
 
 ### Implement
 
-**Skill:** `kz-build`
-
-Implement an approved plan, review findings, or requested improvements.
+Implement approved plan items or review findings.
 
 ```text
-/kz-build [path] [approved plan items or findings]
+/kz-build [path] [plan item IDs or finding summary]
 
-Implement the requested changes cohesively.
-
-Challenge recommendations that conflict with the actual code or introduce unnecessary complexity. Prefer the simplest complete solution with excellent DX.
-
+Challenge recommendations that conflict with the code or add unnecessary complexity.
 Breaking changes: [approved | not approved]
-
-Update affected consumers, types, tests, and documentation when the scope requires it.
 ```
 
-### Fix Red Checks
+### Fix Bug
 
-**Skill:** `kz-build`
-
-Diagnose and resolve failing builds, tests, linting, or type checks.
+Fix a reported bug with a regression test first.
 
 ```text
 /kz-build [path]
 
-Fix the failing [build | typecheck | tests | lint].
+Bug: [id or short description]
+Expected: [expected behaviour]
+Actual: [observed behaviour]
+Reproduction: [steps, failing test, or unknown]
+```
 
-Command: [command or "discover from repository"]
+### Fix Red Checks
+
+Fix a red build, typecheck, test, or lint run.
+
+```text
+/kz-build [path]
+
+Fix: [build | typecheck | tests | lint]
+Command: [command or discover from repository]
 Last known-good: [commit, branch, or unknown]
-Failure output: [paste output or let the agent reproduce]
+Failure output: [paste output or reproduce]
+```
 
-Reproduce the failure, identify its root cause, and apply the simplest correct fix.
+### Rename or Remove
 
-Rerun affected checks and report the verified outcome.
+Rename, remove, or migrate a surface (inventory before editing).
+
+```text
+/kz-build [path]
+
+Change: [rename X to Y | remove X | migrate X to Y]
+Breaking changes: [approved | not approved]
+```
+
+### Update Dependencies
+
+Upgrade one package, a group, or outdated deps.
+
+```text
+/kz-build [path]
+
+Upgrade: [package or group or all outdated]
+Target: [version, latest compatible, or latest]
+Constraints: [optional]
 ```
 
 ### New Package
 
-**Skill:** `kz-pipeline new-module`
-
-Create and integrate a new monorepo package.
+Create and wire a new workspace package end-to-end.
 
 ```text
 /kz-pipeline packages/[name] new-module [name]
 
 Package: [@scope/name]
 Purpose: [one-sentence responsibility]
-
-Confirm no existing package already owns this responsibility. If meaningful overlap exists, explain it before creating a duplicate.
-
-Follow the closest existing package's conventions for structure, tooling, exports, tests, and documentation.
-
-Keep the public API minimal, ergonomic, and type-safe. Avoid unnecessary dependencies and abstractions.
-
-Integrate the package into the workspace, update affected configuration, and verify the dependency graph contains no new cycles.
-
-Validate the package and its integration with the monorepo.
+Confirm no existing package already owns this work.
+Proceed without stopping: [yes | no]
 ```
 
-### Update Dependencies
+---
 
-**Skill:** `kz-build`
-
-Upgrade dependencies while preserving expected behavior.
-
-```text
-/kz-build [path]
-
-Upgrade: [package, dependency group, or all outdated dependencies]
-Target: [version, latest compatible, or latest]
-Constraints: [optional]
-
-Inspect release notes and relevant breaking changes before upgrading.
-
-Prefer supported, compatible versions. Update configuration, APIs, and affected consumers when required.
-
-Avoid unrelated refactoring and unnecessary dependency additions.
-
-Run relevant build, type-check, lint, and test commands. Report unresolved compatibility issues.
-```
-
-## 3. Review & Audit
+## 3. Review & audit
 
 ### Review Diff
 
-**Skill:** `kz-review pr`
-
-Perform an independent code review of recent changes.
+Review uncommitted changes, a branch, or a diff.
 
 ```text
-/kz-review pr [uncommitted changes, branch, diff, or paths]
+/kz-review pr [paths, branch name, or diff]
 
-Intent: [description or "infer from changes"]
-
-Read the diff, affected files, and relevant consumers.
-
-Evaluate correctness, regressions, architecture, API/DX, tests, performance, and unnecessary complexity.
-
-Challenge whether the changes actually improve the code relative to their intended goal.
-
-Prioritize actionable findings by severity, with concrete fixes and file references. Avoid speculative issues and style-only feedback.
-
-Run relevant validation where available.
-
-Conclude whether the changes should be accepted, revised, or rejected, and why.
+Intent: [what the change should accomplish, or infer from diff]
+End with verdict: Ready | Needs work | Block (per kz-review).
 ```
 
-### Security Review
+### Focused Review
 
-**Skill:** `kz-review security`
-
-Identify real, reachable security vulnerabilities.
+Single-lens review: security, reliability, consistency, or performance.
 
 ```text
-/kz-review security [path]
+/kz-review [security | reliability | consistency | perf] [path]
 
-Trust boundary: [attacker-controlled inputs and relevant entry points]
-
-Trace untrusted data through actual execution paths before assigning severity.
-
-Focus on exploitable vulnerabilities, insecure defaults, authorization boundaries, sensitive data exposure, and dependency risks.
-
-Distinguish verified vulnerabilities from hypothetical hardening opportunities.
-
-Prioritize actionable fixes based on exploitability and impact.
-
-Never reproduce discovered secrets in the report.
-
-End with a clear security assessment and any blocking findings.
-```
-
-### Reliability Review
-
-**Skill:** `kz-review reliability`
-
-Evaluate failure handling, consistency, and resilience.
-
-```text
-/kz-review reliability [path]
-
-Concern: [failure scenario or "general reliability"]
-
-Evaluate realistic failure modes, data integrity, recovery behavior, concurrency, and error handling.
-
-Trace actual execution paths and distinguish demonstrated risks from hypothetical scenarios.
-
-Prefer straightforward safeguards over unnecessary resilience infrastructure.
-
-Prioritize findings by likelihood, impact, and implementation effort.
-```
-
-### Consistency Review
-
-**Skill:** `kz-review consistency`
-
-Find more than one way of doing the same job.
-
-```text
-/kz-review consistency [path, or uncommitted changes]
-
-Concern: [the job to check, such as "map HTTP errors", or "any new helper"]
-
-Search for existing implementations of the same job and compare their behaviour.
-
-Flag a new helper, export, or pattern only when an equivalent one exists, citing both locations.
-
-If two patterns each have users and neither has twice the sibling usage, ask which one is canonical instead of choosing.
+Concern: [trust boundary | failure scenario | duplicated job | slow route or flow and baseline]
 ```
 
 ### UI/UX Review
 
-**Skill:** `kz-review ux ui a11y`
-
-Evaluate usability, visual design, interactions, and accessibility.
+Usability, visual design, and accessibility on a route or component.
 
 ```text
 /kz-review ux ui a11y [route, component, or URL]
 
 Surface: [marketing page | product UI]
 Priority devices: [mobile, desktop, or both]
-
-Evaluate usability, visual hierarchy, consistency, interaction feedback, accessibility, and responsive behavior.
-
-Inspect rendered behavior in a browser when available. Distinguish verified observations from assumptions based on code.
-
-Pay attention to overflow clipping, stacking contexts, keyboard navigation, focus management, narrow layouts, empty/error states, and generic visual patterns.
-
-Prioritize meaningful improvements over cosmetic changes.
-
-Identify successful patterns worth preserving and recommend the three highest-impact improvements.
+Watch for: overflow clipping, focus order, empty/error states, narrow layouts.
 ```
 
-## 4. Quality & Maintenance
+---
 
-### Restructure Tests
+## 4. Quality & maintenance
 
-**Skill:** `kz-test`
+### Improve Tests
 
-Improve the organization, clarity, and value of an existing test suite.
+Add tests, restructure a suite, or fix flakes.
 
 ```text
 /kz-test [path]
 
-Restructure the tests around meaningful behaviors and responsibilities.
-
-Inspect the implementation, test conventions, and existing results before changing anything.
-
-Remove obsolete, duplicated, brittle, or implementation-coupled tests when justified.
-
-Prioritize deterministic tests, clear assertions, minimal mocking, and straightforward setup.
-
-Fill meaningful coverage gaps in critical flows, edge cases, and failure scenarios.
-
-Preserve intended behavior rather than blindly updating expectations to match potentially incorrect code.
-
-Run the relevant suite and compare coverage where available.
+Goal: [add coverage | restructure | fix flaky]
+Focus: [module or behaviour, optional]
 ```
 
 ### Test Gaps
 
-**Skill:** `kz-test audit-only`
-
-Identify missing or low-value test coverage without modifying files.
+Coverage and quality audit without editing files.
 
 ```text
 /kz-test [path] audit-only
 
-Focus: [module, behavior, or "general coverage"]
-
-Evaluate test quality and coverage against the actual implementation.
-
-Identify missing critical scenarios, regression risks, redundant tests, brittle assertions, and excessive mocking.
-
-Prioritize findings by risk and practical value rather than coverage percentage alone.
-
-Recommend concrete tests to add, improve, or remove.
+Focus: [module, behaviour, or general coverage]
 ```
 
 ### Update Docs
 
-**Skill:** `kz-docs`
-
-Bring documentation into alignment with the current implementation.
+Align docs or JSDoc with source.
 
 ```text
-/kz-docs [path]
+/kz-docs [path] [jsdoc | audit]
 
-Bring the documentation and README into alignment with the current implementation.
-
-Scope: [what changed or "audit all documentation"]
-
-Verify public APIs, types, defaults, behavior, and examples against actual source code.
-
-Follow existing documentation conventions and apply Diátaxis where useful without forcing unnecessary pages.
-
-Update navigation, cross-references, and interactive examples where relevant.
-
-Remove outdated, duplicated, or misleading content.
-
-Keep documentation concise, accurate, and practical. Run available documentation checks.
-```
-
-### JSDoc Pass
-
-**Skill:** `kz-docs jsdoc`
-
-Improve source-level API documentation.
-
-```text
-/kz-docs [path] jsdoc
-
-Audit public API documentation against the actual implementation.
-
-Correct inaccurate or outdated descriptions, types, parameters, return values, defaults, and examples.
-
-Add missing documentation where it improves API discoverability and developer experience.
-
-Follow the repository's documentation conventions.
-
-Avoid redundant comments that merely restate obvious code.
-
-Do not document obsolete or internal APIs unnecessarily.
+Target: [pages and README | jsdoc]
+Scope: [what changed | audit all]
 ```
 
 ### Refresh Profile
 
-**Skill:** `kz-onboard`
-
-Audit and maintain project instructions and agent context.
+Rewrite only `## Project profile` in `AGENTS.md`.
 
 ```text
 /kz-onboard [repo path]
 
 Detect stack, commands, validation gates, and conventions from the repository.
-
-Write or refresh only the `## Project profile` section in `AGENTS.md` from the onboard template.
-
+Write or refresh only the `## Project profile` section from the onboard template.
 Report nested AGENTS.md rules that contradict or duplicate the profile as deferred; do not edit other sections or application code.
 ```
 
-## 5. End-to-End Workflows
+---
+
+## 5. End-to-end workflows
 
 ### Work an Issue
 
-**Skill:** `kz-issue`
-
-Take an issue from Jira, GitHub, GitLab, Linear, or inline text through implementation, validation, and independent review.
+Plan, implement, validate, and review from a tracker or inline issue; or resume.
 
 ```text
 /kz-issue [issue URL, ID, or description]
-
-Sync: [off | confirm | auto]
-Provider: [optional: jira | github | gitlab | linear]
-
-Retrieve the issue context and verify requirements against the actual codebase.
-
-Plan when warranted, implement cohesively, validate affected surfaces, and independently review the diff.
-
-Proceed without stopping: [yes | no]
-
-Delivery: [none | commit | branch | pull request]
-```
-
-### Resume Issue
-
-**Skill:** `kz-issue resume`
-
-Continue interrupted or multi-session issue work without repeating completed phases or updates.
-
-```text
 /kz-issue [issue URL or ID] resume
 
-Reconcile the saved .plan.md state with current local changes and the latest issue updates.
-
-Preserve uncommitted edits, skip completed work and synced milestones, and continue from the next incomplete phase.
+Sync: [off | confirm | auto]
+Provider: [jira | github | gitlab | linear, if needed]
+Proceed without stopping: [yes | no]
+Delivery: [none | commit | branch | pull request]
 ```
 
 ### Full Pass
 
-**Skill:** `kz-pipeline improve`
-
-Perform a comprehensive improvement cycle.
+Plan → build → test → review → docs for a scope.
 
 ```text
 /kz-pipeline [path] improve
 
-Perform a complete improvement pass: analyze, plan, implement, independently review, and validate.
-
-Prioritize correctness, DX, simplicity, clear boundaries, and maintainability.
-
 Proceed without stopping: [yes | no]
 Breaking changes: [approved | not approved]
-
-Challenge the plan before implementation and the resulting diff afterward.
+Delivery: [none | commit | pull request]
 ```
 
 ### Ship
 
-**Skill:** `kz-deliver commit`
-
-Finalize and deliver completed work.
+Delivery action only (no code judgement).
 
 ```text
-/kz-deliver commit [and open a pull request]
+/kz-deliver [commit | branch | pr-body | pr | change-file | release-notes]
 
-Branch: [optional branch name]
-Base: [optional base branch]
-Issue: [optional issue ID]
-
-Verify the final changes and summarize their intent.
-
-Follow repository conventions for commit messages, changelogs, and pull requests.
-
-Delivery: [commit | commit and open pull request]
+Branch: [name, optional]
+Base: [base branch, optional]
+Issue: [tracker id, optional]
 ```
-
-## Choosing a Workflow
-
-| Goal                              | Recommended snippet |
-| --------------------------------- | ------------------- |
-| Improve existing architecture     | Architecture Review |
-| Challenge an AI-generated plan    | Challenge Proposal  |
-| Reduce package duplication        | Consolidation Plan  |
-| Redesign a framework-free library | Framework-Free API  |
-| Investigate a bug                 | Triage Bug          |
-| Scope and plan from an issue      | Plan from Issue     |
-| Implement approved changes        | Implement           |
-| Fix failing checks                | Fix Red Checks      |
-| Create a package                  | New Package         |
-| Upgrade dependencies              | Update Dependencies |
-| Review uncommitted changes        | Review Diff         |
-| Audit security                    | Security Review     |
-| Investigate failure scenarios     | Reliability Review  |
-| Improve interface quality         | UI/UX Review        |
-| Clean up a test suite             | Restructure Tests   |
-| Find missing tests                | Test Gaps           |
-| Refresh documentation             | Update Docs         |
-| Improve API comments              | JSDoc Pass          |
-| Maintain AGENTS.md                | Refresh Profile     |
-| Execute an improvement cycle      | Full Pass           |
-| Take an issue end to end          | Work an Issue       |
-| Continue interrupted issue work   | Resume Issue        |
-| Commit or open a PR               | Ship                |
-

@@ -181,6 +181,18 @@ test('rejects snippets that pre-approve breaking changes', () => {
   });
 });
 
+test('rejects snippet text blocks that do not start with /kz-', () => {
+  withFixture((root) => {
+    edit(join(root, 'docs', 'snippets.md'), (text) =>
+      text.replace(
+        '/kz-review greenfield [path]',
+        'Run a greenfield review on the path below.',
+      ),
+    );
+    assertFails(root, /snippet text block must start with a \/kz- invocation/);
+  });
+});
+
 test('enforces spec-valid frontmatter', () => {
   withFixture((root) => {
     edit(join(root, 'skills', 'kz-docs', 'SKILL.md'), (text) => text.replace('name: kz-docs', 'name: kz-docs\ntrigger: always'));
