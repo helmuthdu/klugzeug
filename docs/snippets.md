@@ -71,7 +71,7 @@ Preserve intentional differences and avoid consolidation that introduces awkward
 
 Produce a prioritized implementation plan with target packages, affected consumers, and migration steps.
 
-Breaking changes are acceptable when the resulting architecture is meaningfully simpler.
+Breaking changes: [approved | not approved]
 ```
 
 ### Framework-Free API
@@ -133,8 +133,6 @@ Retrieve and normalize the issue context, comments, acceptance criteria, and blo
 Inspect the controlling source, consumers, and tests before proposing changes.
 
 Map each plan item's Done when to explicit acceptance criteria when present; otherwise ground it in the verified objective and mark remaining uncertainty [VERIFY], without inventing requirements.
-
-Do not modify application code or update the issue tracker.
 ```
 
 ## 2. Implement & Fix
@@ -152,11 +150,9 @@ Implement the requested changes cohesively.
 
 Challenge recommendations that conflict with the actual code or introduce unnecessary complexity. Prefer the simplest complete solution with excellent DX.
 
-Breaking changes are acceptable when they meaningfully improve the design. Update affected consumers, types, tests, and documentation.
+Breaking changes: [approved | not approved]
 
-Remove obsolete code rather than maintaining unnecessary compatibility layers.
-
-Follow repository conventions.
+Update affected consumers, types, tests, and documentation when the scope requires it.
 ```
 
 ### Fix Red Checks
@@ -175,8 +171,6 @@ Last known-good: [commit, branch, or unknown]
 Failure output: [paste output or let the agent reproduce]
 
 Reproduce the failure, identify its root cause, and apply the simplest correct fix.
-
-Preserve type safety and test integrity. Do not suppress errors, weaken assertions, or skip tests merely to make checks pass.
 
 Rerun affected checks and report the verified outcome.
 ```
@@ -381,8 +375,6 @@ Identify missing critical scenarios, regression risks, redundant tests, brittle 
 Prioritize findings by risk and practical value rather than coverage percentage alone.
 
 Recommend concrete tests to add, improve, or remove.
-
-Do not modify files.
 ```
 
 ### Update Docs
@@ -440,17 +432,11 @@ Audit and maintain project instructions and agent context.
 ```text
 /kz-onboard [repo path]
 
-Audit and improve the repository's AGENTS.md files and project profile.
+Detect stack, commands, validation gates, and conventions from the repository.
 
-Verify instructions against current source, tooling, architecture, and documentation.
+Write or refresh only the `## Project profile` section in `AGENTS.md` from the onboard template.
 
-Preserve intentional project-specific constraints. Correct outdated information, remove redundancy, and resolve conflicting instructions.
-
-Keep root instructions concise and move specialized guidance to scoped files where justified.
-
-Complement the kz-* skills without duplicating their workflows.
-
-Do not modify application code.
+Report nested AGENTS.md rules that contradict or duplicate the profile as deferred; do not edit other sections or application code.
 ```
 
 ## 5. End-to-End Workflows
@@ -471,11 +457,9 @@ Retrieve the issue context and verify requirements against the actual codebase.
 
 Plan when warranted, implement cohesively, validate affected surfaces, and independently review the diff.
 
-In full mode, proceed through planning without a separate approval pause and fix Critical/High review findings; honor all other contract and pipeline approval gates.
+Proceed without stopping: [yes | no]
 
-Synchronize milestones only according to the requested sync policy, and never close the issue automatically.
-
-Do not commit, push, or open a pull request unless explicitly requested.
+Delivery: [none | commit | branch | pull request]
 ```
 
 ### Resume Issue
@@ -505,15 +489,10 @@ Perform a complete improvement pass: analyze, plan, implement, independently rev
 
 Prioritize correctness, DX, simplicity, clear boundaries, and maintainability.
 
-Breaking changes are permitted when justified, but avoid unnecessary redesign.
-
-Remove obsolete code and update affected consumers without leaving unnecessary compatibility layers.
+Proceed without stopping: [yes | no]
+Breaking changes: [approved | not approved]
 
 Challenge the plan before implementation and the resulting diff afterward.
-
-Fix substantive findings and run relevant validation.
-
-Do not commit, push, or publish.
 ```
 
 ### Ship
@@ -533,9 +512,7 @@ Verify the final changes and summarize their intent.
 
 Follow repository conventions for commit messages, changelogs, and pull requests.
 
-Commit only the intended changes. Do not include unrelated modifications.
-
-Push or create a pull request only when explicitly requested.
+Delivery: [commit | commit and open pull request]
 ```
 
 ## Choosing a Workflow

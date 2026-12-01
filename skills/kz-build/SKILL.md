@@ -35,7 +35,6 @@ Read `references/contract.md` next to this SKILL.md and the project profile. The
 
 - When a test fails, fix the code, not the test, unless the requested behaviour changes; say so when it does. Never weaken, skip, or delete a test to get green. Delete one only when its behaviour was intentionally removed, and name it.
 - For an approved breaking change, remove the old path entirely: no shims, dead code, or transitional wrappers, unless the item is a deprecation that keeps it. Report the migration.
-- Do not commit, push, or publish here; that is `kz-deliver`.
 
 ## Report
 

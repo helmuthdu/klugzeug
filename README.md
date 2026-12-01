@@ -10,7 +10,7 @@ A stack-agnostic set of nine agent skills for frontend and backend engineering: 
 | `kz-plan`     | Audits, feature specs, bug triage, and new-module designs in `<scope>/.plan.md`                    |
 | `kz-build`    | Implementing, fixing (test first), refactoring, migrating, and upgrading dependencies              |
 | `kz-test`     | Coverage gaps, behaviour-focused tests, flaky-test removal                                         |
-| `kz-review`   | Code, PR, and greenfield reviews; `reliability`, `security`, `a11y`, `perf`, `ux`, and `ui` lenses |
+| `kz-review`   | Code, PR, and greenfield reviews; `reliability`, `security`, `a11y`, `perf`, `ux`, `ui`, and `consistency` lenses |
 | `kz-docs`     | Diátaxis guides, JSDoc, README, verified against source                                            |
 | `kz-deliver`  | Commits, branches, PR bodies, pull requests, change files; only the named action                   |
 | `kz-pipeline` | One run per independent task: ordered stages, plan approval, and one validation                    |
@@ -58,13 +58,14 @@ Before relying on a client, confirm that it reads the folder you linked. Cursor 
 
 `kz-onboard` writes a `## Project profile` section into `AGENTS.md` from `skills/kz-onboard/references/profile-template.md`, the canonical list of profile keys (commands, test helpers, conventions, validation gates). Each key has a value, appears on `**None**:`, or is marked `[VERIFY]`. **Output language** is `concise` (default) or `verbose`. `check-skills` fails when a template key is read by no skill.
 
-Resolution order: the user's request, then the profile (walk up until an `AGENTS.md` contains `## Project profile`), then linked files, then detection from manifests, scripts, and tool configs, then a question to the user. Subtree rules in nearer `AGENTS.md` files bind their directories. A command that is only guessed is marked `[VERIFY]` and never reported as run.
+Resolution order: the user's request, then the profile (walk up until an `AGENTS.md` contains `## Project profile`), then linked files, then detection from manifests, scripts, and tool configs (detected values are `[VERIFY]` until confirmed), then `[BLOCKED]` when the fact is needed and still unset. Subtree rules in nearer `AGENTS.md` files bind their directories. A command that is only guessed is marked `[VERIFY]` and never reported as run.
 
 ## Design rules
 
 - One canonical shared contract, kept short because every activation pays for it; checked copies for installation.
 - Each `SKILL.md` stays within a word budget. Checklists and templates live in `references/`, are cited directly from `SKILL.md`, and load only when used.
-- Descriptions say what the skill does and when to use it, without overlapping. Reliability, security, accessibility, performance, UX, and UI are lenses of `kz-review`, not separate skills.
+- Descriptions say what the skill does and when to use it, without overlapping. Reliability, security, accessibility, performance, UX, UI, and consistency are lenses of `kz-review`, not separate skills.
+- `kz-issue` splits tracker references: `references/state.md` (`.plan.md` issue block and resume) and `references/sync.md` (tracker writes when sync is enabled).
 - Approval gates match risk: the request authorises the action it names, and the contract lists the decisions that always stop.
 - Skills never widen the scope the request sets, and the contract's smallest-change rule applies to every skill.
 
@@ -76,4 +77,4 @@ node scripts/check-skills.mjs --fix    # regenerate shared copies, then validate
 node --test scripts/*.test.mjs
 ```
 
-The checker validates spec frontmatter (name, description with a "Use when" clause and no angle brackets, argument-hint, known fields), word budgets for each `SKILL.md` and for `SKILL.md` plus the contract, that every skill tells the agent to read `references/contract.md`, that every cited file and sibling skill exists, that `references/` has no nested directories, that no reference file is orphaned, that shared copies match, that markers and plan statuses use the contract's vocabulary, that every profile key is read by a skill, that `kz-issue` keeps provider mechanics out of `SKILL.md`, that the delivery gate names the review verdicts, and that each snippet invokes an existing skill with modes from its `argument-hint`.
+The checker validates spec frontmatter (name, description with a "Use when" clause and no angle brackets, argument-hint, known fields), word budgets for each `SKILL.md` and for `SKILL.md` plus the contract, that every skill tells the agent to read `references/contract.md`, that every cited file and sibling skill exists, that `references/` has no nested directories, that no reference file is orphaned, that shared copies match, that markers and plan statuses use the contract's vocabulary, that every profile key is read by a skill, that `kz-pipeline` stages map to installed `kz-<stage>` skills, that `kz-deliver` gates on `kz-review` verdicts, that `kz-issue` keeps provider mechanics out of `SKILL.md` and cites `state.md` / `sync.md`, that snippets do not pre-approve breaking changes, and that each snippet invokes an existing skill with modes from its `argument-hint`.

@@ -1,6 +1,6 @@
 ---
 name: kz-review
-description: Read-only, source-verified review of code, diffs, PRs, and designs — correctness, APIs, types, UI state, and server handlers — with optional reliability, security, accessibility, performance, UX, and UI lenses. Reports findings; changes nothing. Use when asked to review or check code, a PR, or one of those concerns.
+description: Read-only, source-verified review of code, diffs, PRs, and designs — correctness, APIs, types, UI state, and server handlers — with optional reliability, security, accessibility, performance, UX, UI, and consistency (duplicate implementations) lenses. Reports findings; changes nothing. Use when asked to review or check code, a PR, duplicate helpers, or one of those concerns.
 argument-hint: '<scope path or diff> [code | pr | greenfield | reliability | security | a11y | perf | ux | ui | consistency] [focus]'
 ---
 

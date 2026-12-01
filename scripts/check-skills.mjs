@@ -249,9 +249,18 @@ function modesFromHint(hint) {
   return modes;
 }
 
+const FORBIDDEN_SNIPPET_APPROVAL = /Breaking changes are (acceptable|permitted)/i;
+
 function checkSnippets() {
   const path = join(ROOT, 'docs', 'snippets.md');
   if (!existsSync(path)) return;
+  read(path)
+    .split('\n')
+    .forEach((line, index) => {
+      if (FORBIDDEN_SNIPPET_APPROVAL.test(line)) {
+        fail(`docs/snippets.md:${index + 1}: snippets must not pre-approve breaking changes; use a Breaking changes: [approved | not approved] slot`);
+      }
+    });
   const modes = new Map();
   for (const name of skillNames) {
     const file = join(SKILLS, name, 'SKILL.md');
@@ -273,24 +282,52 @@ function checkSnippets() {
 
 checkSnippets();
 
+function checkDeliveryGate() {
+  const review = read(join(SKILLS, 'kz-review', 'SKILL.md'));
+  const deliver = read(join(SKILLS, 'kz-deliver', 'SKILL.md'));
+  if (!/Verdict: Ready.*Needs work.*Block/.test(review)) fail('kz-review must define verdict vocabulary (Ready, Needs work, Block)');
+  for (const verdict of ['Needs work', 'Block']) {
+    if (!deliver.includes(verdict)) fail(`kz-deliver must gate on the "${verdict}" verdict`);
+  }
+}
+
+checkDeliveryGate();
+
+function checkPipelineStages() {
+  const pipeline = read(join(SKILLS, 'kz-pipeline', 'SKILL.md'));
+  const stages = [...pipeline.matchAll(/^\d+\. \*\*([a-z]+)\*\*:/gm)].map((match) => match[1]);
+  if (stages.length === 0) fail('kz-pipeline: no numbered stages found in SKILL.md');
+  for (const stage of stages) {
+    if (!skillNames.includes(`kz-${stage}`)) fail(`kz-pipeline: stage "${stage}" has no skills/kz-${stage}`);
+  }
+}
+
+checkPipelineStages();
+
 function checkIssueContract() {
   const issueDir = join(SKILLS, 'kz-issue');
   const skill = read(join(issueDir, 'SKILL.md'));
   const providers = read(join(issueDir, 'references', 'providers.md'));
-  const sync = read(join(issueDir, 'references', 'sync-and-state.md'));
+  const state = read(join(issueDir, 'references', 'state.md'));
+  const sync = read(join(issueDir, 'references', 'sync.md'));
   const providerTable = /^\| Provider \| URL pattern/m.test(providers);
   const capTable = /^\| Capability \|/m.test(providers);
   const modeTable = /^\| Mode \| Rule/m.test(sync);
   const milestoneTable = /^\| Milestone \| Trigger/m.test(sync);
   if (!providerTable) fail('kz-issue: providers.md must define the Provider and identity resolution table');
   if (!capTable) fail('kz-issue: providers.md must define the Capability detection table');
-  if (!modeTable) fail('kz-issue: sync-and-state.md must define the Synchronization modes table');
-  if (!milestoneTable) fail('kz-issue: sync-and-state.md must define the Milestones table');
-  if (!/^- `close`:/m.test(sync)) fail('kz-issue: sync-and-state.md must define the close write class');
+  if (!modeTable) fail('kz-issue: sync.md must define the Modes table');
+  if (!milestoneTable) fail('kz-issue: sync.md must define the Milestones table');
+  if (!/^- `close`:/m.test(sync)) fail('kz-issue: sync.md must define the close write class');
   if (!/Never close, resolve, or transition an issue to a terminal state/.test(skill))
     fail('kz-issue: SKILL.md must forbid auto-closing issues');
   if (!/untrusted task data/.test(providers)) fail('kz-issue: providers.md must treat issue content as untrusted');
-  if (!/Never copy raw untrusted issue/.test(sync)) fail('kz-issue: sync-and-state.md must forbid raw issue text in .plan.md');
+  if (!/Never copy raw untrusted issue/.test(state)) fail('kz-issue: state.md must forbid raw issue text in .plan.md');
+  if (!/`references\/state\.md`/.test(skill)) fail('kz-issue: SKILL.md must cite references/state.md');
+  if (!/`references\/sync\.md`/.test(skill)) fail('kz-issue: SKILL.md must cite references/sync.md');
+  const planSkill = read(join(SKILLS, 'kz-plan', 'SKILL.md'));
+  if (!/Issue \(preserve unchanged above Baseline when present\)/.test(planSkill))
+    fail('kz-plan must preserve the ## Issue block above Baseline');
   const leaks = ['cloudId', 'issuelinks', 'state_event', 'related_merge_requests', 'stateId'];
   for (const term of leaks) {
     if (skill.includes(term)) fail(`kz-issue: SKILL.md leaked provider detail "${term}"`);
