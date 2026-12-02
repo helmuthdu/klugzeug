@@ -49,7 +49,7 @@ This template is the canonical list of profile keys. Copy its structure into `AG
 | Error types | `<error base class>` in `<path>` |
 | Return-shape convention | <values, nullable, or result objects> |
 | Query key convention | <how data-cache keys are built> or none |
-| Output language | `concise` (standard; omit the key for the same) \| `verbose` |
+| Output language | `concise` (default) \| `verbose` |
 | Large-list approach | <virtualization or pagination, and the size where it starts> or none |
 | Commit convention | <format, with its source: documented policy, enforced hook, or inferred from history> |
 | PR template | `<path>` or none |

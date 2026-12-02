@@ -10,7 +10,7 @@ Read `references/contract.md` next to this SKILL.md and the profile's **Issue tr
 
 ## Mode and sync
 
-- **full** (default): investigate, plan when warranted, implement through the pipeline, validate, review.
+- **full** (default): investigate, plan when warranted, implement through the pipeline, validate, review. **full** proceeds past plan approval by default; `Proceed without stopping: no` restores the pause.
 - **plan**: investigate and write `<scope>/.plan.md` only; change no application code.
 - **resume**: reconcile `references/state.md`, local git, and live issue data; continue from the first incomplete phase.
 - **sync**: `off` (default), `confirm` (approve each write), or `auto` (only granted write classes).

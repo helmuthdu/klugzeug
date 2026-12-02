@@ -1,6 +1,6 @@
 # Consistency lens
 
-Find drift: more than one way to do the same job in the repository. Use steps 1 to 4 of `../kz-build/references/reuse-check.md` to name the concern, search for it, compare behaviour, and judge the 2:1 split.
+Find drift: more than one way to do the same job in the repository. Use steps 1 to 4 of `references/reuse-check.md` to name the concern, search for it, compare behaviour, and judge the 2:1 split.
 
 ## Review rules
 

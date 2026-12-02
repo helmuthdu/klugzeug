@@ -1,6 +1,6 @@
 ---
 name: kz-build
-description: Implement, fix, refactor, rename, or migrate code, tests, or tooling, and upgrade dependencies — including .plan.md items, approved review findings, and failing builds or typechecks when the root cause is application or config code. Use when asked to implement, build, fix, refactor, migrate, rename, upgrade dependencies, or work through a plan.
+description: Implement, fix, refactor, rename, or migrate code, tests, or tooling, and upgrade dependencies — including .plan.md items, approved review findings, and failing builds or typechecks when the root cause is application or config code. Use when asked to implement, build, fix, refactor, migrate, rename, or upgrade dependencies.
 argument-hint: '<scope path> [plan item IDs | bug description | upgrade target]'
 ---
 
