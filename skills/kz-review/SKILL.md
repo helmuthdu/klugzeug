@@ -1,6 +1,6 @@
 ---
 name: kz-review
-description: Read-only, source-verified review of code, diffs, PRs, and designs — correctness, APIs, types, UI state, and server handlers — with optional reliability, security, accessibility, performance, UX, UI, and consistency (duplicate implementations) lenses. Reports findings; changes nothing. Use when asked to review or check code, a PR, duplicate helpers, or one of those concerns.
+description: Read-only, source-verified review of code, diffs, PRs, and designs — correctness, APIs, types, and UI or handler behaviour — with optional reliability, security, accessibility, performance, UX, UI, and consistency lenses. Reports findings; changes nothing. Use when asked to review code, a PR, or a design proposal, or for security, accessibility, performance, UX, UI, or duplication concerns.
 argument-hint: '<scope path or diff> [code | pr | greenfield | reliability | security | a11y | perf | ux | ui | consistency] [focus]'
 ---
 
@@ -12,8 +12,8 @@ Read `references/contract.md` next to this SKILL.md and the profile. A review ch
 
 - **code** (default): correctness, API design, types, tests, UI state when the scope renders UI, handlers when it accepts a request or a write, and data flow.
 - **pr**: the complete diff against its stated intent, plus the call sites of every changed public contract, and whether a simpler change or an existing helper would meet the same intent.
-- **greenfield**: challenge boundaries and abstractions, and recommend removing those that add no benefit.
-- **reliability**, **security**, **a11y**, **perf**, **ux**, **ui**, **consistency**: apply the matching `references/<lens>.md` checklist on top of `code`. Evidence: reliability needs the write or job traced to its caller-visible result, security needs an input-to-sink path, perf needs a measurement, ux needs a named user task and screen state, ui needs the design reference a finding departs from, consistency needs a search that shows the existing implementation.
+- **greenfield**: critique a design, proposal, or module boundaries in chat and recommend removing what adds no benefit; for a persisted, actionable worklist use `../kz-plan/SKILL.md` in **improve** mode.
+- **reliability**, **security**, **a11y**, **perf**, **ux**, **ui**, **consistency**: apply the matching `references/<lens>.md` checklist on top of `code`. For **consistency**, tie-breaking follows `references/reuse-check.md` steps 1 to 4. Evidence: reliability needs the write or job traced to its caller-visible result, security needs an input-to-sink path, perf needs a measurement, ux needs a named user task and screen state, ui needs the design reference a finding departs from, consistency needs a search that shows the existing implementation.
 
 If the request names lenses, load only those. Otherwise use `code`, and add a lens only when that concern is the scope's main risk. For a rendered observation on a local page, use `references/browser-verification.md`.
 

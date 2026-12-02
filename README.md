@@ -10,7 +10,7 @@ A stack-agnostic set of nine agent skills for frontend and backend engineering: 
 | `kz-plan`     | Audits, feature specs, bug triage, and new-module designs in `<scope>/.plan.md`                    |
 | `kz-build`    | Implementing, fixing (test first), refactoring, migrating, and upgrading dependencies              |
 | `kz-test`     | Coverage gaps, behaviour-focused tests, flaky-test removal                                         |
-| `kz-review`   | Code, PR, and greenfield reviews; `reliability`, `security`, `a11y`, `perf`, `ux`, `ui`, and `consistency` lenses |
+| `kz-review`   | Code, PR, and design critiques (`greenfield`); `reliability`, `security`, `a11y`, `perf`, `ux`, `ui`, and `consistency` lenses |
 | `kz-docs`     | Diátaxis guides, JSDoc, README, verified against source                                            |
 | `kz-deliver`  | Commits, branches, PR bodies, pull requests, change files; only the named action                   |
 | `kz-pipeline` | One run per independent task: ordered stages, plan approval, and one validation                    |
@@ -24,8 +24,9 @@ Ownership: `kz-review` finds problems and never edits; `kz-build` edits; `kz-del
 
 - `shared/contract.md`: profile resolution, write scope, approval gates, markers, evidence, validation, findings, concise prose rules, and the plan file. Every skill reads it on activation, so it stays short.
 - `shared/browser-verification.md`: the procedure for checking UI in a real browser. Used by `kz-build` and `kz-review`.
+- `shared/reuse-check.md`: the canonical-helper checklist before adding exports or duplicate patterns. Used by `kz-build` and `kz-review` (`consistency` lens).
 
-Each skill carries the shared files it cites as regular copies under `references/`, because installers copy skill folders one by one. Edit `shared/`, then run `node scripts/check-skills.mjs --fix` to regenerate the copies.
+Each skill carries the shared files it cites as regular copies under `references/`, because installers copy skill folders one by one. Edit `shared/`, then run `node scripts/check-skills.mjs --fix` to regenerate the copies. Only `SKILL.md` may cite sibling skills; reference files must not.
 
 Skills that use another skill (`kz-pipeline` runs every stage; `kz-issue` routes engineering through `kz-pipeline` and plan mode through `kz-plan`; `kz-plan` reads `kz-review`'s checklist and lenses) find it as a sibling directory, so install all nine into the same folder.
 
@@ -77,4 +78,12 @@ node scripts/check-skills.mjs --fix    # regenerate shared copies, then validate
 node --test scripts/*.test.mjs
 ```
 
-The checker validates spec frontmatter (name, description with a "Use when" clause and no angle brackets, argument-hint, known fields), word budgets for each `SKILL.md` and for `SKILL.md` plus the contract, that every skill tells the agent to read `references/contract.md`, that every cited file and sibling skill exists, that `references/` has no nested directories, that no reference file is orphaned, that shared copies match, that markers and plan statuses use the contract's vocabulary, that every profile key is read by a skill, that `kz-pipeline` stages map to installed `kz-<stage>` skills, that `kz-deliver` gates on `kz-review` verdicts, that `kz-issue` keeps provider mechanics out of `SKILL.md` and cites `state.md` / `sync.md`, that snippet text blocks start with a `/kz-` invocation, that snippets do not pre-approve breaking changes, and that each snippet line invokes an existing skill with modes from its `argument-hint`.
+The checker enforces, among other rules:
+
+- Spec frontmatter (`name`, `description` with a "Use when" clause and no angle brackets, `argument-hint`, known fields only; nested `metadata` maps allowed).
+- Word budgets for each `SKILL.md` and for `SKILL.md` plus the contract.
+- Every skill cites `references/contract.md`; every cited reference exists; no orphans; no nested `references/` dirs; reference files do not cite sibling skills.
+- Shared copies match `shared/` (`contract.md`, `browser-verification.md`, `reuse-check.md` where cited).
+- Contract markers and plan statuses; every onboard template key is read by a skill.
+- `kz-pipeline` stages map to `kz-<stage>` skills; `kz-deliver` gates on `kz-review` verdicts; `kz-issue` provider/sync contract.
+- Snippet invocations match skill modes; snippet blocks start with `/kz-`; snippets do not pre-approve breaking changes.

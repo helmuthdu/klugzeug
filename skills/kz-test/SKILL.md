@@ -6,7 +6,7 @@ argument-hint: '<scope path> [focus] [audit-only]'
 
 # kz-test
 
-Read `references/contract.md` next to this SKILL.md and the profile's **Test (all)**, **Test (one file)**, and **Test layers** keys. Assess by default and report gaps; change tests only when the request asks to add, write, fix, restructure, clean up, or improve them. Audit a large scope one module at a time.
+Read `references/contract.md` next to this SKILL.md and the profile's **Test (all)**, **Test (one file)**, and **Test layers** keys. Without a mode, the request's verbs set write scope; `audit-only` forbids edits regardless. Assess by default and report gaps; change tests only when the request asks to add, write, fix, restructure, clean up, or improve them. Audit a large scope one module at a time.
 
 ## 1. Baseline
 

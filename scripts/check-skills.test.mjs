@@ -61,6 +61,35 @@ test('reports profile keys that no rule reads', () => {
   });
 });
 
+test('reports reference files that cite sibling skills', () => {
+  withFixture((root) => {
+    edit(join(root, 'skills', 'kz-review', 'references', 'consistency.md'), (text) =>
+      text.replace('`references/reuse-check.md`', '`../kz-build/references/reuse-check.md`'),
+    );
+    assertFails(root, /cites a sibling skill/);
+  });
+});
+
+test('accepts nested metadata in frontmatter', () => {
+  withFixture((root) => {
+    edit(join(root, 'skills', 'kz-docs', 'SKILL.md'), (text) =>
+      text.replace('name: kz-docs', 'name: kz-docs\nmetadata:\n  version: "1"'),
+    );
+    const result = check(root);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+  });
+});
+
+test('reports reuse-check copy drift and --fix repairs it', () => {
+  withFixture((root) => {
+    const copy = join(root, 'skills', 'kz-review', 'references', 'reuse-check.md');
+    edit(copy, (text) => `${text}\nDrift\n`);
+    assertFails(root, /kz-review: references\/reuse-check\.md differs from shared\/reuse-check\.md/);
+    const fixed = check(root, '--fix');
+    assert.equal(fixed.status, 0, fixed.stdout + fixed.stderr);
+  });
+});
+
 test('reports shared reference copies that differ from their source, and --fix repairs them', () => {
   withFixture((root) => {
     const contract = join(root, 'skills', 'kz-build', 'references', 'contract.md');
@@ -270,6 +299,9 @@ test('independently packaged skills contain their required shared references', (
       assert.ok(existsSync(join(dest, 'references', 'contract.md')), `${entry.name} is missing its contract`);
       if (existsSync(join(source, 'references', 'browser-verification.md'))) {
         assert.ok(existsSync(join(dest, 'references', 'browser-verification.md')), `${entry.name} is missing browser verification`);
+      }
+      if (existsSync(join(source, 'references', 'reuse-check.md'))) {
+        assert.ok(existsSync(join(dest, 'references', 'reuse-check.md')), `${entry.name} is missing reuse-check`);
       }
     }
   } finally {

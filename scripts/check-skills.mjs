@@ -8,7 +8,7 @@
 //   - shared copies: regular files identical to shared/, present exactly where cited
 //   - vocabulary: bracket markers and plan statuses are the ones the contract defines
 //   - profile keys: every key row in the onboard template is read as **Key** outside onboard
-// `--fix` rewrites shared/contract.md and shared/browser-verification.md copies from shared/ before checking.
+// `--fix` rewrites shared file copies from shared/ before checking.
 // Exits 1 on any failure so install.sh can refuse to link a broken set.
 
 import { copyFileSync, existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -20,7 +20,7 @@ const SKILLS = join(ROOT, 'skills');
 const SHARED = join(ROOT, 'shared');
 const CONTRACT = join(SHARED, 'contract.md');
 const PROFILE_TEMPLATE = join(SKILLS, 'kz-onboard', 'references', 'profile-template.md');
-const SHARED_FILES = ['contract.md', 'browser-verification.md'];
+const SHARED_FILES = ['contract.md', 'browser-verification.md', 'reuse-check.md'];
 
 const MAX_DESCRIPTION = 400;
 const MAX_SKILL_WORDS = 800;
@@ -49,7 +49,7 @@ function parseFrontmatter(text) {
   if (!match) return null;
   const fields = {};
   for (const line of match[1].split('\n')) {
-    if (!line.trim() || /^\s*#/.test(line)) continue;
+    if (!line.trim() || /^\s*#/.test(line) || /^\s+/.test(line)) continue;
     const pair = line.match(/^([^:\s][^:]*):\s*(.*)$/);
     if (pair) fields[pair[1].trim()] = pair[2].replace(/^(['"])(.*)\1$/, '$2');
   }
@@ -155,6 +155,11 @@ function checkSkill(name) {
   const placeholder = /`references\/<[\w-]+>\.md`/.test(text);
   const contractRef = join(dir, 'references', 'contract.md');
   const contractText = existsSync(contractRef) ? read(contractRef) : '';
+  for (const path of referenceFiles) {
+    if (/`\.\.\/[a-z0-9-]+\//.test(read(path))) {
+      fail(`${name}: ${rel(path)} cites a sibling skill; only SKILL.md may compose siblings`);
+    }
+  }
   for (const path of referenceFiles) {
     const entry = path.slice(path.lastIndexOf('/') + 1);
     const base = entry.replace(/\.md$/, '');

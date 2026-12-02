@@ -6,7 +6,7 @@ Copy-paste prompts for everyday work with [Klugzeug](https://github.com/helmuthd
 
 | Goal | Snippet | Skill |
 | --- | --- | --- |
-| Improve existing architecture | Architecture Review | `kz-review greenfield` |
+| Improve existing architecture | Architecture Review | `kz-plan improve` |
 | Challenge a plan or proposal | Challenge Proposal | `kz-review greenfield` |
 | Review API design for consumers | API Design Review | `kz-review greenfield` |
 | Reduce package duplication | Consolidation Plan | `kz-plan improve` |
@@ -26,7 +26,8 @@ Copy-paste prompts for everyday work with [Klugzeug](https://github.com/helmuthd
 | Audit test coverage (read-only) | Test Gaps | `kz-test audit-only` |
 | Update docs or JSDoc | Update Docs | `kz-docs` |
 | Refresh project profile | Refresh Profile | `kz-onboard` |
-| Issue end-to-end or resume | Work an Issue | `kz-issue` |
+| Issue end-to-end | Work an Issue | `kz-issue` |
+| Resume issue work | Resume an Issue | `kz-issue resume` |
 | Full improvement cycle | Full Pass | `kz-pipeline improve` |
 | Commit, branch, PR, or release notes | Ship | `kz-deliver` |
 
@@ -34,10 +35,10 @@ Copy-paste prompts for everyday work with [Klugzeug](https://github.com/helmuthd
 
 Replace `[placeholders]` with your context. Delete slots you do not need.
 
-- First line of each block: `/kz-...` invocation (second line only in **Work an Issue** for `resume`).
+- First line of each block: one `/kz-...` invocation.
 - Further lines: `Key: [value]` context slots, not skill instructions.
 - At most two lines of extra intent when the skill does not already imply it.
-- **Approval slots** (fill in to authorize): `Breaking changes: [approved | not approved]`, `Proceed without stopping: [yes | no]`, `Delivery: [none | commit | branch | pull request | …]`.
+- **Approval slots** (fill in to authorize): `Breaking changes: [approved | not approved]`, `Proceed without stopping: [yes | no]` (defaults to `yes` on `kz-issue` **full**; `no` restores plan approval), `Delivery: [none | commit | branch | pull request | …]`.
 
 ---
 
@@ -45,13 +46,13 @@ Replace `[placeholders]` with your context. Delete slots you do not need.
 
 ### Architecture Review
 
-Greenfield review of architecture, API design, and DX.
+Improvement worklist for architecture, API design, and DX.
 
 ```text
-/kz-review greenfield [path]
+/kz-plan [path] improve
 
 Focus: [architecture, API design, developer experience]
-Count: [5–8 ranked improvements]
+Count: [5–8 ranked plan items]
 ```
 
 ### Challenge Proposal
@@ -198,7 +199,6 @@ Create and wire a new workspace package end-to-end.
 
 Package: [@scope/name]
 Purpose: [one-sentence responsibility]
-Confirm no existing package already owns this work.
 Proceed without stopping: [yes | no]
 ```
 
@@ -214,7 +214,6 @@ Review uncommitted changes, a branch, or a diff.
 /kz-review pr [paths, branch name, or diff]
 
 Intent: [what the change should accomplish, or infer from diff]
-End with verdict: Ready | Needs work | Block (per kz-review).
 ```
 
 ### Focused Review
@@ -281,10 +280,6 @@ Rewrite only `## Project profile` in `AGENTS.md`.
 
 ```text
 /kz-onboard [repo path]
-
-Detect stack, commands, validation gates, and conventions from the repository.
-Write or refresh only the `## Project profile` section from the onboard template.
-Report nested AGENTS.md rules that contradict or duplicate the profile as deferred; do not edit other sections or application code.
 ```
 
 ---
@@ -293,10 +288,22 @@ Report nested AGENTS.md rules that contradict or duplicate the profile as deferr
 
 ### Work an Issue
 
-Plan, implement, validate, and review from a tracker or inline issue; or resume.
+Plan, implement, validate, and review from a tracker or inline issue.
 
 ```text
 /kz-issue [issue URL, ID, or description]
+
+Sync: [off | confirm | auto]
+Provider: [jira | github | gitlab | linear, if needed]
+Proceed without stopping: [yes | no]
+Delivery: [none | commit | branch | pull request]
+```
+
+### Resume an Issue
+
+Continue from `.plan.md` and local git after a prior run.
+
+```text
 /kz-issue [issue URL or ID] resume
 
 Sync: [off | confirm | auto]

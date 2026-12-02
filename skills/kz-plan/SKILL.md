@@ -1,6 +1,6 @@
 ---
 name: kz-plan
-description: Analyse code and write an actionable worklist to a scope-local .plan.md — an improvement audit, feature spec, bug triage, or new-module design. Implements nothing. Use when asked to plan, spec, design, scope, or triage work before implementing it, or to audit a module for a list of improvements.
+description: Analyse code and write an actionable worklist to a scope-local .plan.md — an improvement audit, feature spec, bug triage, or new-module design. Implements nothing. Use when asked to plan, spec, design, scope, or triage work before implementing it, or to audit a module or architecture into a prioritized worklist.
 argument-hint: '<scope path> [improve | feature <name> | bug <id or symptom> | new-module <name>] [focus]'
 ---
 
