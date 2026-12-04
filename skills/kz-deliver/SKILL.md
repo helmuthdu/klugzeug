@@ -13,7 +13,7 @@ Read `references/contract.md` next to this SKILL.md and the profile. This skill 
 - The named action is the only approval. "Commit this" approves a commit, not a push.
 - Read `git status` and the complete diff for the scope. Stage and commit only this change's paths (`git add -- <paths>`, `git commit -- <paths>`).
 - If a hook fails, report its output and fix the cause or emit `[BLOCKED]`.
-- Push the current branch, never with `--force`, only when the request names a push or a pull request. Never rewrite history, delete branches, tag, or publish.
+- Push the current branch without `--force`, only when the request names a push or a pull request. This skill does not rewrite history, delete branches, tag, or publish.
 - Before a push or pull request, the profile's aggregate gates must have passed on the final diff; run them if they have not. A red gate is `[BLOCKED]`.
 - When a review verdict for the scope is `Needs work` or `Block`, a push or pull request is `[BLOCKED]` until the user accepts the open findings by name; list accepted findings under risks in the pull request body. With no review, say "not reviewed" there. Commits, branches, and change files go ahead either way, with open findings listed in the report.
 
@@ -21,7 +21,7 @@ Read `references/contract.md` next to this SKILL.md and the profile. This skill 
 
 1. Split the work by logical change: one commit per coherent change.
 2. Write the subject in the **Commit convention** format, matching the style of recent subjects. Add a body when it helps: why, not what, plus breaking changes and their migration.
-3. Use the branch the request names, otherwise the current branch. When the current branch is one **Protected branches** names (default `main` and `master`), create a new branch from it first; never commit to a protected branch.
+3. Use the branch the request names, otherwise the current branch. When the current branch is one **Protected branches** names (default `main` and `master`), create a new branch from it first.
 4. Never stage the **Plan file** unless that key says plans are committed.
 
 ## Pull request body

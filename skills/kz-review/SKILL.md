@@ -13,7 +13,7 @@ Read `references/contract.md` next to this SKILL.md and the profile. A review ch
 - **code** (default): correctness, API design, types, tests, UI state when the scope renders UI, handlers when it accepts a request or a write, and data flow.
 - **pr**: the complete diff against its stated intent, plus the call sites of every changed public contract, and whether a simpler change or an existing helper would meet the same intent.
 - **greenfield**: critique a design, proposal, or module boundaries in chat and recommend removing what adds no benefit; for a persisted, actionable worklist use `../kz-plan/SKILL.md` in **improve** mode.
-- **reliability**, **security**, **a11y**, **perf**, **ux**, **ui**, **consistency**: apply the matching `references/<lens>.md` checklist on top of `code`. For **consistency**, tie-breaking follows `references/reuse-check.md` steps 1 to 4. Evidence: reliability needs the write or job traced to its caller-visible result, security needs an input-to-sink path, perf needs a measurement, ux needs a named user task and screen state, ui needs the design reference a finding departs from, consistency needs a search that shows the existing implementation.
+- **reliability**, **security**, **a11y**, **perf**, **ux**, **ui**, **consistency**: apply the matching `references/<lens>.md` checklist on top of `code`. For **consistency**, tie-breaking follows `references/reuse-check.md` steps 1 to 4.
 
 If the request names lenses, load only those. Otherwise use `code`, and add a lens only when that concern is the scope's main risk. For a rendered observation on a local page, use `references/browser-verification.md`.
 
@@ -29,7 +29,7 @@ If the request names lenses, load only those. Otherwise use `code`, and add a le
 - **Dependencies and dead code**: unused imports, exports, and packages; module cycles.
 - **Tests**: behaviour-focused, aligned with the public API, not over-mocked (see `kz-test`).
 
-Do not report style preferences, anything the formatter handles, or micro-optimisations.
+Do not report anything the formatter handles.
 
 ## Process
 
@@ -52,4 +52,3 @@ For `greenfield`, report the 4 to 12 highest-value recommendations, each with: P
 ## Rules
 
 - A fix that would break a public export is `[BLOCKED]`; say so in the finding.
-- Do not propose changes outside the reviewed scope unless a finding depends on them.
