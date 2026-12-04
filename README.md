@@ -22,7 +22,7 @@ Ownership: `kz-review` finds problems and never edits; `kz-build` edits; `kz-del
 
 ## Shared files
 
-- `shared/contract.md`: profile resolution, write scope, approval gates, markers, evidence, validation, findings, concise prose rules, and the plan file. Every skill reads it on activation, so it stays short.
+- `shared/contract.md`: profile resolution, write scope, approval gates, persistence, progress updates and recap, markers, evidence, validation, findings, concise prose rules, and the plan file. Every skill reads it on activation, so it stays short.
 - `shared/browser-verification.md`: the procedure for checking UI in a real browser. Used by `kz-build` and `kz-review`.
 - `shared/reuse-check.md`: the canonical-helper checklist before adding exports or duplicate patterns. Used by `kz-build` and `kz-review` (`consistency` lens).
 

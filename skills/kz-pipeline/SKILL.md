@@ -17,7 +17,7 @@ A request with one outcome is one task. When it names several outcomes, load `re
 
 ## Stages
 
-Stage `<stage>` runs the `kz-<stage>` skill installed beside this one (`../kz-<stage>/SKILL.md` from this skill's directory). Load it before running the stage, and name it in a subagent's brief.
+Stage `<stage>` runs the `kz-<stage>` skill installed beside this one (`../kz-<stage>/SKILL.md` from this skill's directory). Load it before running the stage, and name it in the brief when a subagent runs the stage.
 
 1. **plan**: write or validate `<scope>/.plan.md`, challenge it first: drop or simplify any item that does not clearly improve correctness, simplicity, or developer experience, and report what you dropped. Then present it. Wait for the user to approve the items, or a named subset, unless the request explicitly says to proceed without stopping. Items that hit a contract approval gate the request did not approve still wait.
 2. **build**: implement the approved items. Skipped in assess mode.
@@ -28,7 +28,7 @@ Stage `<stage>` runs the `kz-<stage>` skill installed beside this one (`../kz-<s
 
 `test` and `docs` do not rewrite what `build` wrote; changing it takes a finding and another `build` pass. A stage named after `skip:` is recorded as skipped, and a skipped `build` gives no later stage authority to change code.
 
-Run a stage as a subagent only when its scope and evidence are independent of the others, such as `review` of one module while `test` audits another.
+Run a stage as a subagent only when its scope and evidence are independent of the others, such as `review` of one module while `test` audits another; each subagent re-reads its context, so keep dependent or small stages in this session.
 
 ## Handoff
 

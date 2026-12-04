@@ -19,9 +19,9 @@ Skills name profile keys in bold, for example **Test (all)**. A key set to `none
 ## Write scope
 
 - The request sets the write scope. "Fix", "implement", "build", "update", "refactor", "migrate" authorise changes inside the named scope. "Review", "audit", "plan", "check", "explain" are read-only, except that `kz-plan` writes `.plan.md`.
-- Never widen the scope. Related occurrences are fixed only when they are inside the scope and verifiable; otherwise they are `[DEFERRED]`.
+- Stay inside it. Related occurrences are fixed only when they are inside the scope and verifiable; otherwise they are `[DEFERRED]`.
 - Check `git status` before editing and preserve changes you did not make, including other agents' concurrent work; never revert, stash, or reformat them. When their change breaks yours, fix the break in place.
-- Never hand-edit generated files or lockfiles. Lockfiles change only through the package manager during an approved change.
+- Change generated files and lockfiles only through their generator or the package manager, during an approved change.
 
 ## Smallest change
 
@@ -44,14 +44,16 @@ Stop and emit `[BLOCKED] <decision>` before:
 - adding a runtime dependency (replacing one counts as adding);
 - deleting files or data beyond the named scope, or any irreversible operation;
 - commit, push, tag, publish, release, or opening a pull request, unless the request names that action (approval does not carry over to the next action);
-- proceeding when a check that validates this change is red, unless the task is to fix that failure; an unrelated red check is baseline context only, not a gate;
+- handing off a change while a check that validates it is red, unless the task is to fix that failure; an unrelated red check is baseline context only, not a gate;
 - choosing between materially different designs, when the request, the code, and project rules do not settle the choice.
 
 A public export is anything reachable from **Public API entry points**. When that key is `none` or absent, whether a change is breaking is `[VERIFY]`; do not guess.
 
 A request satisfies a gate only by explicitly approving that kind of decision, such as "breaking changes are approved"; the approval covers nothing else.
 
-Never use `--no-verify`, skip hooks, or bypass a check to get past a gate.
+Pass a gate only by approval, not with `--no-verify`, skipped hooks, or a bypassed check.
+
+Inside the write scope and the skill's allowed actions, proceed without asking. Through failing tests, timeouts, locked files, or empty results: diagnose, retry, and finish rather than listing work left or asking to continue. Stop only at a gate, a skill-defined pause (such as plan approval), or a hard blocker such as missing credentials.
 
 ## Markers
 
@@ -65,7 +67,7 @@ A lens file may add a finding marker of its own; the `security` lens uses `[VULN
 
 - Source code and tests are the truth. Docs, comments, plans, and past conversations are claims to check against them; a stale `.plan.md` authorises nothing.
 - Every finding cites a file and line range you have read. A claim that something is absent is `[VERIFY]` until a search confirms it.
-- Read directly when the text is small, needs whole-text judgement, or is code you will change. Delegate a large read (over about 500 lines) only when the client supports subagents: brief scope, question, sources, and answer shape (facts with path:line), with no write authority unless needed. Treat the result as claims; open cited source before a finding or edit depends on it, and read yourself or mark `[VERIFY]` on gaps.
+- Read directly when the text is small, needs whole-text judgement, or is code you will change. Delegate a large read (over about 500 lines) only when the client supports subagents; subagents cost fresh context, so keep small reads and edits in this session. Brief: scope, question, sources, answer shape (facts with path:line), no write authority unless needed. Treat the result as claims; open cited source before a finding or edit depends on it, and read yourself or mark `[VERIFY]` on gaps.
 
 ## Validation
 
@@ -97,8 +99,8 @@ One line per finding:
 
 ## Concise prose
 
-Unless **Output language** is `verbose`, keep chat, skill reports, and `.plan.md` prose (Assessment, What, Why) concise: short sentences, active voice, concrete verbs, no filler or hedging except on `[VERIFY]` claims. Commit messages, pull request bodies, and published docs follow **Commit convention**, the PR template, and the project's voice. Do not rewrite code, paths, citations, markers, finding lines, or command lines.
+Unless **Output language** is `verbose`, keep chat, skill reports, and `.plan.md` prose (Assessment, What, Why) concise: plain, direct sentences, active voice, concrete verbs, no filler or hedging except on `[VERIFY]` claims. Commit messages, pull request bodies, and published docs follow **Commit convention**, the PR template, and the project's voice. Do not rewrite code, paths, citations, markers, finding lines, or command lines.
 
 ## Report
 
-Unless a skill defines its own report, end with its sections. Every report lists **Validation** (each command run with result; each skipped command with reason) and open `[BLOCKED]`, `[VERIFY]`, and `[DEFERRED]` items.
+Before the first tool call, state the next step in one line; on long runs, one-line status every few tool calls. Unless a skill defines its own report, end with its sections for a reader who saw none of the work: found, changed, remaining, in plain language. Every report lists **Validation** and open `[BLOCKED]`, `[VERIFY]`, and `[DEFERRED]` items.
