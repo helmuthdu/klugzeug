@@ -6,7 +6,7 @@ argument-hint: '<scope path> [focus] [audit-only]'
 
 # kz-test
 
-Read `references/contract.md` next to this SKILL.md and the profile's **Test (all)**, **Test (one file)**, and **Test layers** keys. Without a mode, the request's verbs set write scope; `audit-only` forbids edits regardless. Assess by default and report gaps; change tests only when the request asks to add, write, fix, restructure, clean up, or improve them. Audit a large scope one module at a time.
+Read `references/contract.md` next to this SKILL.md and the profile's **Test (all)**, **Test (one file)**, and **Test layers** keys. Change tests only when the request asks to add, write, fix, restructure, clean up, or improve them; otherwise, and always with `audit-only`, report gaps and edit nothing. Before writing, read the nearest existing tests and follow their helpers and structure. Audit a large scope one module at a time.
 
 ## 1. Baseline
 
@@ -27,7 +27,7 @@ Do not invent edge cases the code does not have. Also flag existing tests that a
 ## 3. Write tests (when authorised)
 
 - One `describe` per unit. Each `it` names one observable behaviour: "shows a retry button after a failed save", never "works".
-- Assert on observable results, not private state. Mock at the boundary **Network helper** names; mock modules only for true externals such as the clock, storage, and browser APIs.
+- Assert on observable results, not private state. Mock at the network boundary, with the mocking API existing tests use; mock modules only for true externals such as the clock, storage, and browser APIs.
 - Make time, randomness, and scheduling deterministic with fake timers or injected clocks. No fixed sleeps.
 - An async test that asserts inside a callback must fail when the callback never runs (for example `expect.assertions(n)`).
 - Snapshot only stable, human-readable output. Keep tests free of the language's escape hatches (`any`, `as`, unexplained `!` in TypeScript).
@@ -37,7 +37,7 @@ Do not invent edge cases the code does not have. Also flag existing tests that a
 
 ## 4. Layers
 
-Put each test in the lowest layer listed in **Test layers** that can observe the behaviour: **unit** for pure functions and modules; **component** for rendering and interaction; **integration** for several modules including the network layer; **e2e** for critical flows only, with the **E2E** command; **visual** only when **Visual baseline** is set.
+Put each test in the lowest layer listed in **Test layers** that can observe the behaviour: **unit** for pure functions and modules; **component** for rendering and interaction; **integration** for several modules including the network layer; **e2e** for critical flows only, with the **E2E** command; **visual** only when **Test layers** lists it.
 
 ## 5. Flakiness
 

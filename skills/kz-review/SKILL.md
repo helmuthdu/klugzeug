@@ -12,7 +12,7 @@ Read `references/contract.md` next to this SKILL.md and the profile. A review ch
 
 - **code** (default): correctness, API design, types, tests, UI state when the scope renders UI, handlers when it accepts a request or a write, and data flow.
 - **pr**: the complete diff against its stated intent, plus the call sites of every changed public contract, and whether a simpler change or an existing helper would meet the same intent.
-- **greenfield**: critique a design, proposal, or module boundaries in chat and recommend removing what adds no benefit; for a persisted, actionable worklist use `../kz-plan/SKILL.md` in **improve** mode.
+- **greenfield**: critique a design, proposal, or module boundaries in chat and recommend removing what adds no benefit. For a persisted worklist, the user runs `kz-plan improve` instead.
 - **reliability**, **security**, **a11y**, **perf**, **ux**, **ui**, **consistency**: apply the matching `references/<lens>.md` checklist on top of `code`. For **consistency**, tie-breaking follows `references/reuse-check.md` steps 1 to 4.
 
 If the request names lenses, load only those. Otherwise use `code`, and add a lens only when that concern is the scope's main risk. For a rendered observation on a local page, use `references/browser-verification.md`.
@@ -20,16 +20,14 @@ If the request names lenses, load only those. Otherwise use `code`, and add a le
 ## Code checklist
 
 - **Correctness**: off-by-one errors, wrong defaults, incorrect narrowing, swallowed errors, unhandled promise rejections, races between async work and disposal or navigation. Also: navigation and link targets that reach the wrong route, and defaults that hide missing data (`?? {}`, `?? 0`, empty `catch`) where the caller needs to know.
-- **Contracts**: naming and parameter order; options objects for three or more parameters; errors surfaced at the boundary that owns them, using the **Error types** key; public return shapes that follow **Return-shape convention**.
+- **Contracts**: naming and parameter order; options objects for three or more parameters; errors surfaced at the boundary that owns them, with the project's error types; return shapes that match sibling APIs.
 - **Types**: unnecessary or unsafe casts and escape hatches the language provides (`as`, `!`, `any` in TypeScript); invariants that the types could express; public types that prevent misuse.
-- **UI state**: derived values computed from their inputs, not stored; side effects that only copy state or repeat a fetch; event handlers doing work that belongs in the data layer. Use **Reactivity model**. Initial request parameters must agree with the initial UI controls, and reset must return to the same defaults as the first render. Skip when the scope renders no UI.
-- **Data fetching** (when a query cache exists): keys follow **Query key convention**; guard dependents; dedupe requests; ignore stale responses.
+- **UI state**: derived values computed from their inputs, not stored; side effects that only copy state or repeat a fetch; event handlers doing work that belongs in the data layer. Judge against the framework's reactivity model. Initial request parameters must agree with the initial UI controls, and reset must return to the same defaults as the first render. Skip when the scope renders no UI.
+- **Data fetching** (when a query cache exists): keys built like the existing ones; guard dependents; dedupe requests; ignore stale responses.
 - **Handlers** (when the scope accepts a request, job, or write): authorise the caller, validate input, return handleable errors.
-- **Text**: user-facing strings through **Translation mechanism**; skip when it is `none`.
+- **Text**: user-facing strings go through the translation layer the project uses, when it has one.
 - **Dependencies and dead code**: unused imports, exports, and packages; module cycles.
 - **Tests**: behaviour-focused, aligned with the public API, not over-mocked (see `kz-test`).
-
-Do not report anything the formatter handles.
 
 ## Process
 
@@ -47,8 +45,4 @@ Summary: N Critical · N High · N Medium · N Low · open: <list or none>
 Verdict: Ready (no open Critical or High) | Needs work (open High) | Block (open Critical)
 ```
 
-For `greenfield`, report the 4 to 12 highest-value recommendations, each with: Problem, Change, Why better, Impact (references, dependents, unknown usage), Effort (Low/Medium/High), and Done when. End with `## Top Priority Changes`, ranked by value relative to effort. Lens files may add their own closing section.
-
-## Rules
-
-- A fix that would break a public export is `[BLOCKED]`; say so in the finding.
+For `greenfield`, report the 4 to 12 highest-value recommendations, each with: Problem, Change, Why better, Impact (references, dependents, unknown usage), Effort (Low/Medium/High), and Done when. End with `## Top Priority Changes`, ranked by value relative to effort. Lens files may add their own closing section. When a fix would break a public export, say so in the finding.

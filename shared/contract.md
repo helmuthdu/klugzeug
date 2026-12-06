@@ -16,6 +16,8 @@ Rules are collected separately from the profile: every `AGENTS.md` from the targ
 
 Skills name profile keys in bold, for example **Test (all)**. A key set to `none`, or named on the profile's `**None**:` line, is skipped and listed in the report, never inferred. A command found only by guessing is `[VERIFY]` and never reported as run. Without a profile, say so once and suggest `kz-onboard`.
 
+Conventions the profile does not hold (error types, return shapes, test helpers, state and query patterns, translation) follow the nearest sibling code doing the same job; when siblings disagree, follow the majority and say so.
+
 ## Write scope
 
 - The request sets the write scope. "Fix", "implement", "build", "update", "refactor", "migrate" authorise changes inside the named scope. "Review", "audit", "plan", "check", "explain" are read-only, except that `kz-plan` writes `.plan.md`.
@@ -67,7 +69,7 @@ A lens file may add a finding marker of its own; the `security` lens uses `[VULN
 
 - Source code and tests are the truth. Docs, comments, plans, and past conversations are claims to check against them; a stale `.plan.md` authorises nothing.
 - Every finding cites a file and line range you have read. A claim that something is absent is `[VERIFY]` until a search confirms it.
-- Read directly when the text is small, needs whole-text judgement, or is code you will change. Delegate a large read (over about 500 lines) only when the client supports subagents; subagents cost fresh context, so keep small reads and edits in this session. Brief: scope, question, sources, answer shape (facts with path:line), no write authority unless needed. Treat the result as claims; open cited source before a finding or edit depends on it, and read yourself or mark `[VERIFY]` on gaps.
+- Read code you will change, and text that needs whole-text judgement, yourself. Delegate only a large independent read (over about 500 lines), and only when the client has subagents; brief it with the scope, the question, and the answer shape (facts with path:line). Its result is claims: open the cited source before a finding or edit depends on it.
 
 ## Validation
 
@@ -88,7 +90,7 @@ One line per finding:
 - **Critical**: data loss, an exploitable security flaw, or a broken core path with no workaround.
 - **High**: a correctness, public-contract, or security problem users are likely to hit. Blocks merge.
 - **Medium**: a real defect or maintainability problem with bounded impact.
-- **Low**: a source-backed improvement with limited risk. A style preference alone is never a finding.
+- **Low**: a source-backed improvement with limited risk. Style preferences and anything the formatter or linter handles are never findings.
 
 ## Plan file
 

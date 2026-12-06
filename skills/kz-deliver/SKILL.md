@@ -26,7 +26,7 @@ Read `references/contract.md` next to this SKILL.md and the profile. This skill 
 
 ## Pull request body
 
-1. Start from the repository's PR template: **PR template** names it; otherwise search case-insensitively for `pull_request_template.md` and a `.github/PULL_REQUEST_TEMPLATE/` directory, in the repository and, for a nested package, at the git top level. Keep every heading, comment, and checklist item; fill placeholders accurately and leave unchecked anything you did not verify.
+1. Start from the repository's PR template: search case-insensitively for `pull_request_template.md` and a `.github/PULL_REQUEST_TEMPLATE/` directory, in the repository and, for a nested package, at the git top level. Keep every heading, comment, and checklist item; fill placeholders accurately and leave unchecked anything you did not verify.
 2. Without a template: summary, what changed, validation (commands and results), risks, and breaking changes with migration steps.
 3. Write the body to a file or to chat. Open the pull request only when asked, pushing the current branch first.
 

@@ -4,8 +4,8 @@ Agent skills for stack-agnostic engineering workflows. See [README.md](README.md
 
 ## Project profile
 
-- **Stack**: Node.js (skill checker and tests only; no application runtime)
-- **None**: Install, Dev command, Browser-test command, Test (one file), Coverage command, Lint, Lint fix, Typecheck, Build, E2E, Docs, Analyse command, Audit command, Performance measurement command, Packed-package check, Change-file command, Test layers, Query helper, Interaction helper, Network helper, Visual baseline, Reactivity model, Translation mechanism, Error types, Return-shape convention, Query key convention, Large-list approach, Commit convention, PR template, Design system, Accessibility target, Bundle budget, Security checklist, Doc templates, Plan file, Issue tracker, Protected paths, Public API entry points, Runtime and package manager
+- **Stack**: Node.js, no dependencies (skill checker and tests only; no application runtime)
+- **None**: Install, Dev command, Browser-test command, Test (one file), Coverage command, Lint, Lint fix, Typecheck, Build, E2E, Docs, Analyse command, Audit command, Performance measurement command, Packed-package check, Change-file command, Test layers, Design system, Accessibility target, Bundle budget, Security checklist, Doc templates, Plan file, Issue tracker, Protected paths, Public API entry points
 
 ### Commands
 
@@ -18,6 +18,7 @@ Agent skills for stack-agnostic engineering workflows. See [README.md](README.md
 | Key | Value |
 | --- | ----- |
 | Output language | `concise` |
+| Commit convention | Conventional Commits (`type: subject`), inferred from history |
 | Protected branches | main, master |
 
 ### Validation gates by changed surface

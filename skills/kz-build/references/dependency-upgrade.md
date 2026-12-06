@@ -1,6 +1,6 @@
 # Dependency upgrade
 
-1. **Inventory**: list outdated and vulnerable packages using the package manager in **Runtime and package manager** (for example `bun outdated`, `npm outdated`, `pnpm outdated`, `yarn outdated`, and the **Audit command** key). If **Runtime and package manager** does not name one, detect it from the lockfile (`bun.lock`, `pnpm-lock.yaml`, `yarn.lock`, `package-lock.json`). If neither settles it, mark it `[VERIFY]`. Note the runtime version and the `engines` field.
+1. **Inventory**: list outdated and vulnerable packages with the package manager the lockfile implies (for example `bun outdated`, `npm outdated`, `pnpm outdated`, `yarn outdated`, or the stack's equivalent, and **Audit command**). If no lockfile settles it, mark it `[VERIFY]`. Note the runtime version and any engine constraint.
 2. **Classify** each candidate: patch or minor (same major), major, security fix, or toolchain (bundler, test runner, TypeScript, linter). Production and dev-only dependencies carry different risks.
 3. **Read release notes** for every release after the installed version through the target version, including patches. Grep the codebase for each API the notes remove or change. Long notes may be delegated under the contract's Evidence rules; record the versions and sections inspected, relevant changes, and any gaps for each package. Missing or unreadable notes are `[VERIFY]`.
 4. **Batch by risk**: patch and minor updates may share one change; each major gets its own change; toolchain updates get their own change. Never mix unrelated majors.

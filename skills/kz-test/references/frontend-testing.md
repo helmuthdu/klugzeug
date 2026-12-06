@@ -1,6 +1,6 @@
 # Frontend testing reference
 
-Behaviour-first rules for component and DOM tests. The **Query helper**, **Interaction helper**, and **Network helper** keys name the APIs; this file names no library. When **Query helper** is `none`, skip the query and interaction rules.
+Behaviour-first rules for component and DOM tests. Use the query, interaction, and network-mocking APIs the existing tests use; this file names no library. When the project has no DOM query library, skip the query and interaction rules.
 
 ## Query priority
 
@@ -17,7 +17,7 @@ With shadow DOM or slots, use the helpers' boundary-crossing APIs and stay insid
 
 ## Interaction
 
-- Interact through **Interaction helper**, with the full user activation the assertion depends on. A helper that dispatches one synthetic event does not prove click, focus, or form behaviour.
+- Interact through the user-level interaction API, with the full user activation the assertion depends on. A helper that dispatches one synthetic event does not prove click, focus, or form behaviour.
 - Keyboard: after Tab, Enter, Space, and Escape, assert focus, including `document.activeElement`.
 - Dialogs: focus moves in on open and returns to the trigger on close.
 

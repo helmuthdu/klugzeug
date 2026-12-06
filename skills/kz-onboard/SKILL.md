@@ -10,12 +10,12 @@ Read `references/contract.md` next to this SKILL.md, and `references/profile-tem
 
 ## 1. Detect (read-only)
 
-1. **Runtime and workspaces**: lockfile, package manager and its version pin, workspace layout, runtime version.
+1. **Runtime and workspaces**: lockfile, package manager and its version pin, workspace layout, runtime version. Record them in **Stack**.
 2. **Commands**: manifest and task-runner scripts (`package.json`, `Makefile`, `justfile`, `pyproject.toml`, `Cargo.toml`, or the stack's equivalent), at the root and per package in a monorepo. Map each template command to a script; never invent a missing one. For typed languages, check whether the typecheck covers test files, and list a separate test typecheck when it does not.
 3. **Tooling**: test runners, linters, type checker, frontend framework and bundler, server framework, database and migration tooling, browser test tooling. Record them in **Stack**, writing `none` for a frontend, backend, or data part the repository lacks.
-4. **Conventions**: `AGENTS.md`, `CONTRIBUTING*`, `CHANGELOG*`, change-file tooling, and the PR template (search case-insensitively for `pull_request_template.md` and a `.github/PULL_REQUEST_TEMPLATE/` directory, in the repository and, for a nested package, at `git rev-parse --show-toplevel`). For the commit convention, prefer a documented policy or an enforced hook; recent subjects show style, not a rule, so record an inferred convention with its source.
+4. **Conventions**: `AGENTS.md`, `CONTRIBUTING*`, `CHANGELOG*`, and change-file tooling. Record only policies the code cannot show; conventions visible in sibling code are not profile keys. For the commit convention, prefer a documented policy or an enforced hook; recent subjects show style, not a rule, so record an inferred convention with its source.
 5. **Boundaries**: CI workflows, generated folders, committed build output, "do not edit" notes, protected branches, issue tracker identity (from `AGENTS.md`, `CONTRIBUTING*`, PR or issue templates, or git remote when unambiguous; mark unconfirmed keys `[VERIFY]`), and where `.plan.md` would live and whether git ignores it.
-6. **Remaining keys**: detect a value for every other key in the template. List keys with no value on `**None**:` instead of table rows with `none`. Link a file only when it exists. Never leave a key blank.
+6. **Remaining keys**: detect a value for every other key in the template. Add no key the template does not define. List keys with no value on `**None**:` instead of table rows with `none`. Link a file only when it exists. Never leave a key blank.
 
 ## 2. Draft
 
@@ -27,7 +27,7 @@ The onboarding request authorises writing the profile section. Replace the exist
 
 ## 4. Refresh
 
-When a profile exists, re-detect each key and change only those that differ. Keep hand-written rules. A command that no longer resolves becomes `[VERIFY]`, not a guess. Check the profile's cited paths and cross-references, including directional ones such as "above"; fix a stale one or mark it `[VERIFY]`.
+When a profile exists, re-detect each key and change only those that differ. Remove keys the template no longer defines and list them in the report. Keep hand-written rules. A command that no longer resolves becomes `[VERIFY]`, not a guess. Check the profile's cited paths and cross-references, including directional ones such as "above"; fix a stale one or mark it `[VERIFY]`.
 
 ## 5. Report
 

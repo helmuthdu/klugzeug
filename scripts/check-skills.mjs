@@ -7,7 +7,9 @@
 //     references/ is cited by its SKILL.md (one level deep, no orphans); each SKILL.md cites the contract
 //   - shared copies: regular files identical to shared/, present exactly where cited
 //   - vocabulary: bracket markers and plan statuses are the ones the contract defines
-//   - profile keys: every key row in the onboard template is read as **Key** outside onboard
+//   - profile keys: every key row in the onboard template is read as **Key** outside onboard, and the
+//     repository's own AGENTS.md profile names every template key and no other
+//   - composition: skills that load siblings (`../<skill>/...` in SKILL.md) form no cycle
 // `--fix` rewrites shared file copies from shared/ before checking.
 // Exits 1 on any failure so install.sh can refuse to link a broken set.
 
@@ -233,6 +235,50 @@ function checkProfileKeys() {
 }
 
 checkProfileKeys();
+
+// The repository's own profile must use exactly the template keys: a removed key must not linger where
+// agents would still read it, and a template key must not silently go missing.
+function checkOwnProfile() {
+  const path = join(ROOT, 'AGENTS.md');
+  if (!existsSync(path) || !existsSync(PROFILE_TEMPLATE)) return;
+  const text = read(path);
+  const start = text.indexOf('## Project profile');
+  if (start === -1) return;
+  const rest = text.slice(start + 1);
+  const end = rest.search(/^## /m);
+  const profile = end === -1 ? rest : rest.slice(0, end);
+  const known = new Set(profileKeys(read(PROFILE_TEMPLATE)));
+  const used = profileKeys(profile);
+  const none = profile.match(/^- \*\*None\*\*:(.*)$/m);
+  if (none) used.push(...none[1].split(',').map((key) => key.trim()).filter(Boolean));
+  for (const key of used) if (!known.has(key)) fail(`AGENTS.md: profile key "${key}" is not in profile-template.md`);
+  for (const key of known) if (!used.includes(key)) fail(`AGENTS.md: profile key "${key}" has no value and is not on the None line`);
+}
+
+checkOwnProfile();
+
+// Skills compose siblings by citing `../<skill>/...` from SKILL.md. A cycle would let one skill load
+// itself through another, so the graph must stay acyclic.
+function checkComposition() {
+  const edges = new Map();
+  for (const name of skillNames) {
+    const file = join(SKILLS, name, 'SKILL.md');
+    const text = existsSync(file) ? read(file) : '';
+    const targets = [...text.matchAll(/`\.\.\/([a-z0-9-]+)\//g)].map((match) => match[1]).filter((skill) => skill !== name);
+    edges.set(name, new Set(targets.filter((skill) => skillNames.includes(skill))));
+  }
+  const state = new Map();
+  const visit = (name, path) => {
+    if (state.get(name) === 'done') return;
+    if (state.get(name) === 'active') return fail(`composition cycle: ${[...path, name].join(' -> ')}`);
+    state.set(name, 'active');
+    for (const next of edges.get(name) ?? []) visit(next, [...path, name]);
+    state.set(name, 'done');
+  };
+  for (const name of skillNames) visit(name, []);
+}
+
+checkComposition();
 
 // Snippets invoke skills as `/kz-<skill> <mode words> [slots]`. Each skill must exist, and each mode
 // word must appear among that skill's explicit argument-hint choices.

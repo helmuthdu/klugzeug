@@ -2,10 +2,12 @@
 
 This template is the canonical list of profile keys. Copy its structure into `AGENTS.md`. Write a value in the tables, mark unconfirmed values `[VERIFY]`, or list keys with no value on `**None**:` (comma-separated) instead of table rows with `none`. Skills read the key names verbatim; never rename them.
 
+A key exists only for a fact an agent cannot read reliably from the code: a command, a policy, or a boundary. Conventions the code already shows (error types, return shapes, test helpers, state and query patterns, translation, the package manager) are read from sibling code at the time of use, so they are not keys.
+
 ```md
 ## Project profile
 
-- **Stack**: <language, frontend framework and UI library or none, state/data library, backend framework or none, database and migration tooling or none, test runners, bundler>
+- **Stack**: <language and runtime version, package manager and workspace layout, frontend framework or none, backend framework or none, database and migration tooling or none, test runners, bundler>
 - **None**: <keys with no value, comma-separated, for example Browser-test command, E2E, Coverage command>
 
 ### Commands
@@ -29,35 +31,14 @@ This template is the canonical list of profile keys. Copy its structure into `AG
 | Performance measurement command | `<lab tool for Core Web Vitals, such as Lighthouse>` or none |
 | Packed-package check | `<verifies a release artifact before publishing>` or none |
 | Change-file command | `<records a pending release note>`, with its granularity, or none |
+| Test layers | unit, component, integration, e2e, visual: list those that exist; for visual, the snapshot command and format |
 
-### Testing
-
-| Key | Value |
-| --- | ----- |
-| Test layers | unit, component, integration, e2e, visual: list those that exist |
-| Query helper | `<role-first DOM query API>` or none |
-| Interaction helper | `<user-level interaction API>` or none |
-| Network helper | `<HTTP-boundary mocking API>` or none |
-| Visual baseline | `<visual regression workflow>` or none |
-
-### Conventions
+### Conventions and budgets
 
 | Key | Value |
 | --- | ----- |
-| Reactivity model | <how state updates reach the UI> or none |
-| Translation mechanism | `<how user-facing strings are translated>` or none |
-| Error types | `<error base class>` in `<path>` |
-| Return-shape convention | <values, nullable, or result objects> |
-| Query key convention | <how data-cache keys are built> or none |
 | Output language | `concise` (default) \| `verbose` |
-| Large-list approach | <virtualization or pagination, and the size where it starts> or none |
 | Commit convention | <format, with its source: documented policy, enforced hook, or inferred from history> |
-| PR template | `<path>` or none |
-
-### Design, accessibility, and budgets
-
-| Key | Value |
-| --- | ----- |
 | Design system | `<tokens, component library, and guidelines>` or none |
 | Accessibility target | <standard and level>; default WCAG 2.2 AA |
 | Bundle budget | <size limits per entry or route> or none |
@@ -68,7 +49,6 @@ This template is the canonical list of profile keys. Copy its structure into `AG
 
 | Key | Value |
 | --- | ----- |
-| Runtime and package manager | <runtime version, package manager, workspace layout> |
 | Plan file | `<path>/.plan.md`; gitignored: yes or no; committed: yes or no |
 | Issue tracker | <provider (jira, github, gitlab, linear) and project/team key or owner/repo> or none |
 | Protected branches | <branches no skill may commit to>; default main, master |
