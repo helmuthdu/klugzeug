@@ -36,8 +36,9 @@ From a clone, link the skills into your agent folders. This is the install to ke
 
 ```sh
 ./install.sh --dry-run                       # show what would be linked
-./install.sh                                 # link into ~/.agents/skills
-./install.sh --client ~/.claude/skills       # also link each skill into another client folder
+./install.sh                                 # link into ~/.agents/skills, and into ~/.claude/skills when Claude Code is installed
+./install.sh --no-claude                     # skip the Claude Code links
+./install.sh --client ~/.cursor/skills       # also link each skill into another client folder
 ./install.sh --uninstall                     # remove links that point into this repository
 ```
 
@@ -53,7 +54,7 @@ npx skills remove helmuthdu/klugzeug -g
 
 `update` matches installed skill names, not repository names; check that those names belong to klugzeug before updating. `npx skills update -g` with no names refreshes every global skill on the machine, including ones that are not klugzeug. Removal uses the repo recorded as the source in the lock.
 
-Before relying on a client, confirm that it reads the folder you linked. Cursor reads `~/.agents/skills` directly; Claude Code needs `--client ~/.claude/skills`; other clients are `[VERIFY]`. Clients that discover skills only inside the repository, such as Copilot, need a file inside the repo and will not see the global install.
+Before relying on a client, confirm that it reads the folder you linked. Cursor reads `~/.agents/skills` directly. Claude Code reads only `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills`), so `install.sh` links each skill there automatically, pointing back at `~/.agents/skills`; if you installed with `npx skills add -g` and did not select Claude Code, run `./install.sh` from a clone or reinstall with Claude Code selected. Other clients are `[VERIFY]`. Clients that discover skills only inside the repository, such as Copilot, need a file inside the repo and will not see the global install.
 
 ## Project profile
 
