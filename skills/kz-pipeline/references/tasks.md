@@ -5,7 +5,7 @@ Load this file only when a pipeline request names more than one outcome. Classif
 ## Order
 
 1. Run `plan` for every independent task, then present all the plans together.
-2. The user approves all of them, some of them, or none, unless the request waived the pause as `SKILL.md` describes. A task whose plan is not approved is reported as skipped.
+2. Each plan pauses or continues by the rule in `SKILL.md`. When any pauses, the user approves all of them, some of them, or none in one answer. A task whose plan is not approved is reported as skipped.
 3. Build the approved tasks one at a time, each through its remaining stages and aggregate validation. `build` checks each plan item against the current source first, so a plan made stale by an earlier task is caught there.
 4. Plan a dependent task only after the task it depends on finishes, and get its own approval.
 
@@ -17,7 +17,7 @@ Example: a full pass on `packages/spell` that fixes the parser bug and adds the 
 
 ## Several tasks
 
-Different scopes, or outcomes that do not need each other's code. Each task gets its own scope, mode, plan file, and aggregate validation; approval follows the order above.
+Different scopes, or outcomes that do not need each other's code. Each task gets its own scope, plan file, and aggregate validation; approval follows the order above.
 
 Example: "fix login, document the API, and open a PR for the button rename." That is three tasks. A `[BLOCKED]` on the login fix does not stop the API docs or the button pull request.
 

@@ -29,6 +29,7 @@ function withFixture(run) {
     cpSync(join(ROOT, 'shared'), join(root, 'shared'), { recursive: true, verbatimSymlinks: true });
     cpSync(join(ROOT, 'skills'), join(root, 'skills'), { recursive: true, verbatimSymlinks: true });
     cpSync(join(ROOT, 'docs'), join(root, 'docs'), { recursive: true });
+    cpSync(join(ROOT, 'AGENTS.md'), join(root, 'AGENTS.md'));
     run(root);
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -306,5 +307,46 @@ test('independently packaged skills contain their required shared references', (
     }
   } finally {
     rmSync(output, { recursive: true, force: true });
+  }
+});
+
+test('reports AGENTS.md profile keys that the template does not define', () => {
+  withFixture((root) => {
+    edit(join(root, 'AGENTS.md'), (text) => text.replace('- **None**: ', '- **None**: Reactivity model, '));
+    assertFails(root, /AGENTS\.md: profile key "Reactivity model" is not in profile-template\.md/);
+    edit(join(root, 'AGENTS.md'), (text) =>
+      text.replace('- **None**: Reactivity model, ', '- **None**: ').replace('| Test (all) |', '| Error types | `AppError` |\n| Test (all) |'),
+    );
+    assertFails(root, /AGENTS\.md: profile key "Error types" is not in profile-template\.md/);
+  });
+});
+
+test('reports template keys missing from the AGENTS.md profile', () => {
+  withFixture((root) => {
+    edit(join(root, 'AGENTS.md'), (text) => text.replace(/^\| Commit convention \|.*\n/m, ''));
+    assertFails(root, /AGENTS\.md: profile key "Commit convention" has no value and is not on the None line/);
+  });
+});
+
+test('reports a composition cycle between skills', () => {
+  withFixture((root) => {
+    edit(join(root, 'skills', 'kz-review', 'SKILL.md'), (text) => `${text}\nFor a worklist, load \`../kz-plan/SKILL.md\`.\n`);
+    assertFails(root, /composition cycle: .*kz-plan -> kz-review -> kz-plan|composition cycle: .*kz-review -> kz-plan -> kz-review/);
+  });
+});
+
+test('removed profile keys are not read anywhere', () => {
+  const removed = [
+    'Query helper', 'Interaction helper', 'Network helper', 'Visual baseline', 'Reactivity model',
+    'Translation mechanism', 'Error types', 'Return-shape convention', 'Query key convention',
+    'Large-list approach', 'PR template', 'Runtime and package manager',
+  ];
+  const files = [join(ROOT, 'README.md'), join(ROOT, 'docs', 'snippets.md')];
+  for (const dir of [join(ROOT, 'shared'), ...readdirSync(join(ROOT, 'skills')).map((name) => join(ROOT, 'skills', name))]) {
+    for (const entry of readdirSync(dir, { recursive: true })) if (String(entry).endsWith('.md')) files.push(join(dir, String(entry)));
+  }
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8');
+    for (const key of removed) assert.ok(!text.includes(`**${key}**`), `${relative(ROOT, file)} still reads **${key}**`);
   }
 });

@@ -38,7 +38,7 @@ Replace `[placeholders]` with your context. Delete slots you do not need.
 - First line of each block: one `/kz-...` invocation.
 - Further lines: `Key: [value]` context slots, not skill instructions.
 - At most two lines of extra intent when the skill does not already imply it.
-- **Approval slots** (fill in to authorize): `Breaking changes: [approved | not approved]`, `Proceed without stopping: [yes | no]` (defaults to `yes` on `kz-issue` **full**; `no` restores plan approval), `Delivery: [none | commit | branch | pull request | …]`.
+- **Approval slots** (fill in to authorize): `Breaking changes: [approved | not approved]`, `Proceed without stopping: [yes | no]` (omit it and `kz-pipeline` and `kz-issue` pause for plan approval only when the plan adds work you did not ask for; `yes` never pauses, `no` always does), `Delivery: [none | commit | branch | pull request | …]`.
 
 ---
 

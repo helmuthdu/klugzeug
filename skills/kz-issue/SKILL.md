@@ -10,7 +10,7 @@ Read `references/contract.md` next to this SKILL.md and the profile's **Issue tr
 
 ## Mode and sync
 
-- **full** (default): investigate, plan when warranted, implement through the pipeline, validate, review. **full** proceeds past plan approval by default; `Proceed without stopping: no` restores the pause.
+- **full** (default): investigate, plan, implement through the pipeline, validate, review.
 - **plan**: investigate and write `<scope>/.plan.md` only; change no application code.
 - **resume**: reconcile `references/state.md`, local git, and live issue data; continue from the first incomplete phase.
 - **sync**: `off` (default), `confirm` (approve each write), or `auto` (only granted write classes).
@@ -30,7 +30,7 @@ Extract objective, constraints, verbatim `acceptance_criteria`, and blockers fro
 ## Orchestrate
 
 - **`plan`**: run `../kz-plan/SKILL.md`. Set **Phase** to `plan`; optional `plan-completed` sync per `references/sync.md` when enabled; then stop.
-- **full** / **resume**: delegate to `../kz-pipeline/SKILL.md` in **Change** mode with `<scope>`, acceptance criteria from the brief, and the `.plan.md`. **full** authorizes proceeding without a separate plan-approval pause and fixing Critical/High review findings as `kz-pipeline` permits; other contract gates and findings still apply.
+- **full** / **resume**: run `../kz-pipeline/SKILL.md` with `<scope>`, the `.plan.md`, and the issue as the request: its acceptance criteria, or its description when it has none. Its plan pause, review-fix, and gate rules apply unchanged: a plan that only does what the issue asks continues, and one that adds work pauses.
 
 ## Sync and delivery
 
