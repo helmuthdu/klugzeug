@@ -30,6 +30,8 @@ Copy-paste prompts for everyday work with [Klugzeug](https://github.com/helmuthd
 | Resume issue work | Resume an Issue | `kz-issue resume` |
 | Full improvement cycle | Full Pass | `kz-pipeline improve` |
 | Commit, branch, PR, or release notes | Ship | `kz-deliver` |
+| Make a title or brand film | Title Film | `kz-studio full` |
+| Run one film stage | Film Stage | `kz-studio` stage |
 
 ## Conventions
 
@@ -334,4 +336,33 @@ Delivery action only (no code judgement).
 Branch: [name, optional]
 Base: [base branch, optional]
 Issue: [tracker id, optional]
+```
+
+---
+
+## 6. Motion design
+
+### Title Film
+
+Take a title or brand film from art direction to validated exports.
+
+```text
+/kz-studio [film project path] full
+
+Brief: [idea, audience, and message]
+Copy: [exact approved words]
+Assets: [brand files, fonts, references]
+Spec: [duration, fps, aspect ratios]
+Budget: [render time or compute cap]
+```
+
+### Film Stage
+
+Run one stage on an existing film project.
+
+```text
+/kz-studio [film project path] [direction | type | geometry | camera | light | comp | delivery]
+
+Focus: [shot, frame range, or change]
+Budget: [render time or compute cap]
 ```
