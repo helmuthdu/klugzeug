@@ -1,6 +1,6 @@
 # klugzeug
 
-A stack-agnostic set of nine agent skills for frontend and backend engineering: `kz-plan`, `kz-build`, `kz-test`, `kz-review`, `kz-docs`, `kz-deliver`, `kz-pipeline`, `kz-issue`, and `kz-onboard`. The `kz-` prefix keeps them from colliding with built-in client skills such as Cursor's `/review` and `/onboard`. Project specifics live in each repository's `AGENTS.md`, in a `## Project profile` section, not in the skills.
+A stack-agnostic set of ten agent skills: nine for frontend and backend engineering (`kz-plan`, `kz-build`, `kz-test`, `kz-review`, `kz-docs`, `kz-deliver`, `kz-pipeline`, `kz-issue`, and `kz-onboard`) and `kz-studio` for motion design. The `kz-` prefix keeps them from colliding with built-in client skills such as Cursor's `/review` and `/onboard`. Project specifics live in each repository's `AGENTS.md`, in a `## Project profile` section, not in the skills.
 
 ## Skills
 
@@ -15,8 +15,9 @@ A stack-agnostic set of nine agent skills for frontend and backend engineering: 
 | `kz-deliver`  | Commits, branches, PR bodies, pull requests, change files; only the named action                   |
 | `kz-pipeline` | Making a change end to end, one run per independent task, with one aggregate validation         |
 | `kz-issue`    | End-to-end, planned, or resumed work from Jira, GitHub, GitLab, Linear, or manual issues           |
+| `kz-studio`   | Motion design and title films, from art direction to validated delivery                            |
 
-Ownership: `kz-review` finds problems and never edits; `kz-build` edits; `kz-deliver` only ships. `kz-plan` writes only `.plan.md`; `kz-onboard` writes only the profile section; `kz-issue` normalizes tracker context, routes engineering through `kz-pipeline`, and writes to the tracker only when sync is enabled.
+Ownership: `kz-review` finds problems and never edits; `kz-build` edits; `kz-deliver` only ships. `kz-plan` writes only `.plan.md`; `kz-onboard` writes only the profile section; `kz-issue` normalizes tracker context, routes engineering through `kz-pipeline`, and writes to the tracker only when sync is enabled. `kz-studio` works alone: it produces film sources and media, and no other skill routes to it.
 
 [`docs/snippets.md`](docs/snippets.md) has short prompts for everyday work (reviews, fixes, new packages, docs) that invoke these skills.
 
@@ -28,7 +29,7 @@ Ownership: `kz-review` finds problems and never edits; `kz-build` edits; `kz-del
 
 Each skill carries the shared files it cites as regular copies under `references/`, because installers copy skill folders one by one. Edit `shared/`, then run `node scripts/check-skills.mjs --fix` to regenerate the copies. Only `SKILL.md` may cite sibling skills; reference files must not.
 
-Skills that use another skill (`kz-pipeline` runs every stage; `kz-issue` routes engineering through `kz-pipeline` and plan mode through `kz-plan`; `kz-plan` reads `kz-review`'s checklist and lenses) find it as a sibling directory, so install all nine into the same folder. The composition is one-way: `kz-issue` → `kz-pipeline` → stage skills, and `kz-plan` → `kz-review`.
+Skills that use another skill (`kz-pipeline` runs every stage; `kz-issue` routes engineering through `kz-pipeline` and plan mode through `kz-plan`; `kz-plan` reads `kz-review`'s checklist and lenses) find it as a sibling directory, so install all ten into the same folder. The composition is one-way: `kz-issue` → `kz-pipeline` → stage skills, and `kz-plan` → `kz-review`.
 
 ## Install
 
@@ -44,11 +45,11 @@ From a clone, link the skills into your agent folders. This is the install to ke
 
 The installer first runs `scripts/check-skills.mjs` and refuses to link a broken set. It never overwrites a path that is not a link into this repository; it reports the collision.
 
-On a machine that does not have the clone, install the published branch. Select all nine skills and the agents you use. Before installing, check for existing skills with the same names in those agents and back up or resolve any collisions: the CLI can overwrite them without asking.
+On a machine that does not have the clone, install the published branch. Select all ten skills and the agents you use. Before installing, check for existing skills with the same names in those agents and back up or resolve any collisions: the CLI can overwrite them without asking.
 
 ```sh
 npx skills add helmuthdu/klugzeug -g
-npx skills update -g kz-plan kz-build kz-test kz-review kz-docs kz-deliver kz-pipeline kz-issue kz-onboard
+npx skills update -g kz-plan kz-build kz-test kz-review kz-docs kz-deliver kz-pipeline kz-issue kz-onboard kz-studio
 npx skills remove helmuthdu/klugzeug -g
 ```
 
@@ -70,6 +71,7 @@ Resolution order: the user's request, then the profile (walk up until an `AGENTS
 - Each `SKILL.md` stays within a word budget. Checklists and templates live in `references/`, are cited directly from `SKILL.md`, and load only when used.
 - Descriptions say what the skill does and when to use it, without overlapping. Reliability, security, accessibility, performance, UX, UI, and consistency are lenses of `kz-review`, not separate skills.
 - `kz-issue` splits tracker references: `references/state.md` (`.plan.md` issue block and resume) and `references/sync.md` (tracker writes when sync is enabled).
+- `kz-studio` keeps one reference per film stage and loads only the current one. The stages are adapted from the Motion Foundry field guide by @4rblaber.
 - Approval gates match risk: the request authorises the action it names, and the contract lists the decisions that always stop. `kz-pipeline` and `kz-issue` pause for plan approval only when the plan adds work the request did not name, and fix their own Critical, High, and Medium review findings without asking.
 - Skills never widen the scope the request sets, and the contract's smallest-change rule applies to every skill.
 
