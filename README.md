@@ -55,7 +55,9 @@ npx skills remove helmuthdu/klugzeug -g
 
 `update` matches installed skill names, not repository names; check that those names belong to klugzeug before updating. `npx skills update -g` with no names refreshes every global skill on the machine, including ones that are not klugzeug. Removal uses the repo recorded as the source in the lock.
 
-Before relying on a client, confirm that it reads the folder you linked. Cursor reads `~/.agents/skills` directly. Claude Code reads only `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills`), so `install.sh` links each skill there automatically, pointing back at `~/.agents/skills`; if you installed with `npx skills add -g` and did not select Claude Code, run `./install.sh` from a clone or reinstall with Claude Code selected. Other clients are `[VERIFY]`. Clients that discover skills only inside the repository, such as Copilot, need a file inside the repo and will not see the global install.
+Claude Code cloud sessions and cloud threads in Claude projects do not read `~/.claude/skills` on your machine. They load skills from each repository's `.claude/skills/`, so this repository links every skill there. To use the skills in a project, add `helmuthdu/klugzeug` under Project settings > Environment and start a new thread. When you add, rename, or remove a skill, update its link: `ln -s ../../skills/<name> .claude/skills/<name>`.
+
+Before relying on a client, confirm that it reads the folder you linked. Cursor reads `~/.agents/skills` directly. For personal skills, Claude Code reads only `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills`), so `install.sh` links each skill there automatically, pointing back at `~/.agents/skills`; if you installed with `npx skills add -g` and did not select Claude Code, run `./install.sh` from a clone or reinstall with Claude Code selected. Other clients are `[VERIFY]`. Clients that discover skills only inside the repository, such as Copilot, need a file inside the repo and will not see the global install.
 
 ## Project profile
 
