@@ -10,16 +10,18 @@
 //   - profile keys: every key row in the onboard template is read as **Key** outside onboard, and the
 //     repository's own AGENTS.md profile names every template key and no other
 //   - composition: skills that load siblings (`../<skill>/...` in SKILL.md) form no cycle
+//   - project links: .claude/skills links every skill, and nothing else, for Claude Code cloud sessions
 // `--fix` rewrites shared file copies from shared/ before checking.
 // Exits 1 on any failure so install.sh can refuse to link a broken set.
 
-import { copyFileSync, existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, lstatSync, readdirSync, readFileSync, readlinkSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKILLS = join(ROOT, 'skills');
 const SHARED = join(ROOT, 'shared');
+const PROJECT_LINKS = join(ROOT, '.claude', 'skills');
 const CONTRACT = join(SHARED, 'contract.md');
 const PROFILE_TEMPLATE = join(SKILLS, 'kz-onboard', 'references', 'profile-template.md');
 const SHARED_FILES = ['contract.md', 'browser-verification.md', 'reuse-check.md'];
@@ -279,6 +281,23 @@ function checkComposition() {
 }
 
 checkComposition();
+
+// Claude Code cloud sessions load skills only from the repository's .claude/skills. The links are
+// relative so they resolve in any clone.
+function checkProjectLinks() {
+  for (const name of skillNames) {
+    const link = join(PROJECT_LINKS, name);
+    const target = `../../skills/${name}`;
+    const stat = lstatSync(link, { throwIfNoEntry: false });
+    if (!stat?.isSymbolicLink() || readlinkSync(link) !== target) fail(`.claude/skills/${name} must be a symlink to ${target}`);
+  }
+  if (!existsSync(PROJECT_LINKS)) return;
+  for (const entry of readdirSync(PROJECT_LINKS)) {
+    if (!skillNames.includes(entry)) fail(`.claude/skills/${entry} matches no skill under skills/`);
+  }
+}
+
+checkProjectLinks();
 
 // Snippets invoke skills as `/kz-<skill> <mode words> [slots]`. Each skill must exist, and each mode
 // word must appear among that skill's explicit argument-hint choices.
