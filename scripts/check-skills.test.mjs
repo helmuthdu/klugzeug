@@ -28,6 +28,7 @@ function withFixture(run) {
     cpSync(join(ROOT, 'scripts', 'check-skills.mjs'), join(root, 'scripts', 'check-skills.mjs'));
     cpSync(join(ROOT, 'shared'), join(root, 'shared'), { recursive: true, verbatimSymlinks: true });
     cpSync(join(ROOT, 'skills'), join(root, 'skills'), { recursive: true, verbatimSymlinks: true });
+    cpSync(join(ROOT, '.claude', 'skills'), join(root, '.claude', 'skills'), { recursive: true, verbatimSymlinks: true });
     cpSync(join(ROOT, 'docs'), join(root, 'docs'), { recursive: true });
     cpSync(join(ROOT, 'AGENTS.md'), join(root, 'AGENTS.md'));
     run(root);
@@ -332,6 +333,20 @@ test('reports a composition cycle between skills', () => {
   withFixture((root) => {
     edit(join(root, 'skills', 'kz-review', 'SKILL.md'), (text) => `${text}\nFor a worklist, load \`../kz-plan/SKILL.md\`.\n`);
     assertFails(root, /composition cycle: .*kz-plan -> kz-review -> kz-plan|composition cycle: .*kz-review -> kz-plan -> kz-review/);
+  });
+});
+
+test('reports project skill links that are missing, wrong, or stale', () => {
+  withFixture((root) => {
+    const links = join(root, '.claude', 'skills');
+    unlinkSync(join(links, 'kz-build'));
+    assertFails(root, /\.claude\/skills\/kz-build must be a symlink to \.\.\/\.\.\/skills\/kz-build/);
+    symlinkSync('../../skills/kz-docs', join(links, 'kz-build'));
+    assertFails(root, /\.claude\/skills\/kz-build must be a symlink/);
+    unlinkSync(join(links, 'kz-build'));
+    symlinkSync('../../skills/kz-build', join(links, 'kz-build'));
+    symlinkSync('../../skills/kz-gone', join(links, 'kz-gone'));
+    assertFails(root, /\.claude\/skills\/kz-gone matches no skill/);
   });
 });
 
